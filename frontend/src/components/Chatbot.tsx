@@ -79,6 +79,14 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
   const [isMinimized, setIsMinimized] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const requestIdRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort();
+    };
+  }, []);
 
   // auto-scroll
   useEffect(() => {
@@ -86,6 +94,10 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
   }, [messages, isLoading]);
 
   const handleClearHistory = () => {
+    requestIdRef.current += 1;
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    setIsLoading(false);
     setMessages([
       {
         ...INITIAL_MESSAGE,
@@ -98,6 +110,16 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
   const sendMessage = async (overrideText?: string) => {
     const textToSend = (overrideText ?? input).trim();
     if (!textToSend || isLoading) return;
+
+    const currentRequestId = ++requestIdRef.current;
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    const historySnapshot = messages.slice(-6).map((msg) => ({
+      role: msg.isUser ? "user" : "assistant",
+      content: msg.text,
+    }));
 
     const userMessage: ChatbotMessage = {
       id: Date.now().toString(),
@@ -114,20 +136,19 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
 
     try {
       const token = await getToken();
+      if (requestIdRef.current !== currentRequestId) return;
       const response = await fetch(
         `${getBackendUrl()}/api/chatbot`,
         {
           method: "POST",
+          signal: controller.signal,
           headers: {
             "Content-Type": "application/json",
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
           body: JSON.stringify({
             message: textToSend,
-            conversationHistory: messages.slice(-6).map((msg) => ({
-              role: msg.isUser ? "user" : "assistant",
-              content: msg.text,
-            })),
+            conversationHistory: historySnapshot,
           }),
         }
       );
@@ -147,6 +168,7 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
       }
 
       const data = await response.json();
+      if (requestIdRef.current !== currentRequestId) return;
 
       const botMessage: ChatbotMessage = {
         id: (Date.now() + 1).toString(),
@@ -159,6 +181,12 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
 
       setMessages((prev) => [...prev, botMessage]);
     } catch (error: unknown) {
+      if (
+        (error instanceof DOMException && error.name === "AbortError") ||
+        requestIdRef.current !== currentRequestId
+      ) {
+        return;
+      }
       console.error("Chatbot error:", error);
 
       const rawMsg = error instanceof Error ? error.message : "";
@@ -179,7 +207,12 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
 
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
-      setIsLoading(false);
+      if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null;
+      }
+      if (requestIdRef.current === currentRequestId) {
+        setIsLoading(false);
+      }
     }
   };
 

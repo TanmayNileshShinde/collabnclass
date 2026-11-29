@@ -40,41 +40,39 @@ const MobileNav = () => {
 
           {/* Navigation Links */}
           <div className="flex h-[calc(100vh-120px)] flex-col justify-between overflow-y-auto">
-            <SheetClose asChild>
-              <section className="flex h-full flex-col gap-2.5">
-                {sidebarLinks.map((item) => {
-                  const isActive =
-                    location.pathname === item.route ||
-                    location.pathname.startsWith(`${item.route}/`);
+            <section className="flex h-full flex-col gap-2.5">
+              {sidebarLinks.map((item) => {
+                const isActive =
+                  location.pathname === item.route ||
+                  location.pathname.startsWith(`${item.route}/`);
 
-                  return (
-                    <SheetClose asChild key={item.route}>
-                      <Link
-                        to={item.route}
+                return (
+                  <SheetClose asChild key={item.route}>
+                    <Link
+                      to={item.route}
+                      className={cn(
+                        'flex items-center gap-3.5 px-4 py-3 rounded-xl w-full transition-all duration-200 text-sm font-semibold',
+                        isActive
+                          ? 'dark:bg-cyan-500/15 bg-cyan-50 dark:border-cyan-500/40 border-cyan-300 dark:text-cyan-300 text-cyan-700 shadow-sm'
+                          : 'dark:text-slate-400 text-slate-600 dark:hover:text-white hover:text-slate-900 dark:hover:bg-white/5 hover:bg-slate-100 border border-transparent'
+                      )}
+                    >
+                      <img
+                        src={item.imgURL}
+                        alt={item.label}
+                        width={18}
+                        height={18}
                         className={cn(
-                          'flex items-center gap-3.5 px-4 py-3 rounded-xl w-full transition-all duration-200 text-sm font-semibold',
-                          isActive
-                            ? 'dark:bg-cyan-500/15 bg-cyan-50 dark:border-cyan-500/40 border-cyan-300 dark:text-cyan-300 text-cyan-700 shadow-sm'
-                            : 'dark:text-slate-400 text-slate-600 dark:hover:text-white hover:text-slate-900 dark:hover:bg-white/5 hover:bg-slate-100 border border-transparent'
+                          'transition-opacity',
+                          isActive ? 'dark:brightness-0 dark:invert' : 'opacity-70'
                         )}
-                      >
-                        <img
-                          src={item.imgURL}
-                          alt={item.label}
-                          width={18}
-                          height={18}
-                          className={cn(
-                            'transition-opacity',
-                            isActive ? 'brightness-0 invert' : 'opacity-70'
-                          )}
-                        />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SheetClose>
-                  );
-                })}
-              </section>
-            </SheetClose>
+                      />
+                      <span>{item.label}</span>
+                    </Link>
+                  </SheetClose>
+                );
+              })}
+            </section>
           </div>
         </SheetContent>
       </Sheet>

@@ -63,8 +63,8 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         return;
       }
 
-      // link check
-      const urlMatch = trimmed.match(/\/meeting\/([a-zA-Z0-9_-]+)/);
+      // link check (preserve query params such as ?personal=true)
+      const urlMatch = trimmed.match(/\/meeting\/([a-zA-Z0-9_-]+(?:\?[^\s#]*)?)/);
       if (urlMatch && urlMatch[1]) {
         navigate(`/meeting/${urlMatch[1]}`);
         toast({ title: "Joining classroom..." });

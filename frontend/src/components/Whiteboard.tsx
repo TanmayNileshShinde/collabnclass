@@ -336,13 +336,16 @@ const Whiteboard = ({ onClose }: WhiteboardProps) => {
     const appState = excalidrawAPI.getAppState();
 
     const dataStr = JSON.stringify({ elements, appState }, null, 2);
-    const dataUri =
-      "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
+    const blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
+    const objectUrl = URL.createObjectURL(blob);
 
     const linkElement = document.createElement("a");
-    linkElement.setAttribute("href", dataUri);
+    linkElement.setAttribute("href", objectUrl);
     linkElement.setAttribute("download", `collabclass-whiteboard-${Date.now()}.json`);
+    document.body.appendChild(linkElement);
     linkElement.click();
+    linkElement.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     toast({ title: "Whiteboard exported as JSON!" });
   }, [excalidrawAPI, toast]);
 
@@ -364,18 +367,36 @@ const Whiteboard = ({ onClose }: WhiteboardProps) => {
 
         try {
           const data = JSON.parse(e.target.result as string);
-          const elements = Array.isArray(data) ? data : data?.elements;
-          if (!Array.isArray(elements)) {
+          const rawElements = Array.isArray(data) ? data : data?.elements;
+          if (
+            !Array.isArray(rawElements) ||
+            !rawElements.every(
+              (el) =>
+                el &&
+                typeof el === "object" &&
+                typeof (el as { type?: unknown }).type === "string"
+            )
+          ) {
             throw new Error("Invalid elements array in whiteboard JSON");
           }
+          const elements = rawElements;
           if (excalidrawAPI) {
-            const appState = (!Array.isArray(data) && data?.appState) || {};
+            const appState =
+              !Array.isArray(data) &&
+              data?.appState &&
+              typeof data.appState === "object" &&
+              !Array.isArray(data.appState)
+                ? data.appState
+                : {};
             isRemoteUpdateRef.current = true;
+            if (remoteResetTimeoutRef.current) {
+              clearTimeout(remoteResetTimeoutRef.current);
+            }
             excalidrawAPI.updateScene({
               elements,
               appState,
             });
-            setTimeout(() => {
+            remoteResetTimeoutRef.current = setTimeout(() => {
               isRemoteUpdateRef.current = false;
             }, 0);
             saveToStorage(elements, appState);

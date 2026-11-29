@@ -205,6 +205,7 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
   const [isFileLoading, setIsFileLoading] = useState(false);
   const loadedRepoRef = useRef<string | null>(null);
   const fileRequestIdRef = useRef(0);
+  const loadingFoldersRef = useRef<Set<string>>(new Set());
 
   const isHost =
     call?.state.createdBy?.id === userId ||
@@ -389,10 +390,15 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
 
   const loadFolderChildren = async (item: GitHubFileItem) => {
     if (!repoInfo || item.type !== 'dir') return;
-    if (item.children !== undefined) return;
+    if (item.children !== undefined || loadingFoldersRef.current.has(item.path)) return;
+    const expectedRepo = repoInfo.full_name;
+    loadingFoldersRef.current.add(item.path);
     try {
-      const [owner, repo] = repoInfo.full_name.split('/');
+      const [owner, repo] = expectedRepo.split('/');
       const children = await fetchRepoContents(owner, repo, item.path);
+      if (loadedRepoRef.current !== expectedRepo && repoInfo.full_name !== expectedRepo) {
+        return;
+      }
       const updateTree = (nodes: GitHubFileItem[]): GitHubFileItem[] =>
         nodes.map((node) => {
           if (node.path === item.path) return { ...node, children: children || [] };
@@ -402,6 +408,8 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
       setFileTree((prev) => updateTree(prev));
     } catch {
       toast({ title: 'Failed to load folder', description: 'Could not load folder contents', variant: 'destructive' });
+    } finally {
+      loadingFoldersRef.current.delete(item.path);
     }
   };
 

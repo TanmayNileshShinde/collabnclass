@@ -119,6 +119,14 @@ export const NetworkDiagnosticsModal: React.FC<NetworkDiagnosticsModalProps> = (
     };
   }, [isOpen, isMicMuted, micStream]);
 
+  useEffect(() => {
+    return () => {
+      if (resyncTimerRef.current) {
+        clearTimeout(resyncTimerRef.current);
+      }
+    };
+  }, []);
+
   if (!isOpen) return null;
 
   const currentCameraLabel =
@@ -192,6 +200,8 @@ export const NetworkDiagnosticsModal: React.FC<NetworkDiagnosticsModalProps> = (
             </div>
           </div>
           <button
+            type="button"
+            aria-label="Close diagnostics modal"
             onClick={onClose}
             className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white transition-colors"
           >

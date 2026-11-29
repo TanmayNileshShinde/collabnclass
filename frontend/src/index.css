@@ -230,13 +230,13 @@ video[srcObject=""] {
   gap: 1rem !important;
   padding: 1rem !important;
   width: 100% !important;
-  min-width: 400px !important;
+  min-width: min(400px, 100%) !important;
   flex-shrink: 0 !important;
 }
 
 .str-video__grid-layout > * {
   min-height: 200px !important;
-  min-width: 200px !important;
+  min-width: min(200px, 100%) !important;
   aspect-ratio: 16/9 !important;
   position: relative !important;
   flex-shrink: 0 !important;
@@ -246,7 +246,7 @@ video[srcObject=""] {
 /* Speaker layout fixes */
 .str-video__speaker-layout__wrapper {
   width: 100% !important;
-  min-width: 400px !important;
+  min-width: min(400px, 100%) !important;
   flex-shrink: 0 !important;
   max-height: none !important;
   height: 100% !important;
@@ -258,7 +258,7 @@ video[srcObject=""] {
 }
 
 .str-video__speaker-layout__participant {
-  min-width: 200px !important;
+  min-width: min(200px, 100%) !important;
   flex-shrink: 0 !important;
   width: 100% !important;
   height: 100% !important;
@@ -281,7 +281,7 @@ video[srcObject=""] {
 
 /* Main speaker video - consolidated rules */
 .str-video__speaker-layout__main-participant {
-  min-width: 400px !important;
+  min-width: min(400px, 100%) !important;
   flex-shrink: 0 !important;
   width: 100% !important;
   height: 100% !important;
@@ -597,7 +597,7 @@ video[srcObject=""] {
 .str-video__participant-view:has([class*="screen"]) {
   width: 100% !important;
   height: 100% !important;
-  min-width: 600px !important;
+  min-width: min(600px, 100%) !important;
   min-height: 400px !important;
   max-height: calc(100vh - 150px) !important;
   overflow: visible !important;

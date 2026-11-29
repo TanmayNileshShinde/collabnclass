@@ -24,8 +24,20 @@ export const ClientSessionRecorder: React.FC<ClientSessionRecorderProps> = ({
   const chunksRef = useRef<Blob[]>([]);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
+  const isMountedRef = useRef(true);
 
   const cleanupStream = useCallback(() => {
+    const recorder = mediaRecorderRef.current;
+    mediaRecorderRef.current = null;
+    if (recorder && recorder.state !== "inactive") {
+      recorder.onstop = null;
+      recorder.ondataavailable = null;
+      try {
+        recorder.stop();
+      } catch {
+        // ignore stop errors on unmount
+      }
+    }
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
@@ -49,7 +61,9 @@ export const ClientSessionRecorder: React.FC<ClientSessionRecorderProps> = ({
   }, []);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
       cleanupStream();
     };
   }, [cleanupStream]);
@@ -74,12 +88,21 @@ export const ClientSessionRecorder: React.FC<ClientSessionRecorderProps> = ({
         } as MediaTrackConstraints,
         audio: true,
       });
+      if (!isMountedRef.current) {
+        displayStream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       displayStreamRef.current = displayStream;
 
       // Optionally blend user microphone audio
       let combinedStream = displayStream;
       try {
         const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!isMountedRef.current) {
+          micStream.getTracks().forEach((track) => track.stop());
+          displayStream.getTracks().forEach((track) => track.stop());
+          return;
+        }
         micStreamRef.current = micStream;
         const AudioCtx =
           window.AudioContext ||

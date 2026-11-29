@@ -455,6 +455,13 @@ const MeetingRoomContent = () => {
     const handleCustomEvent = (event: any) => {
       const data = event?.custom || event;
       if (data?.type === "meeting-ended-by-host") {
+        const senderId = event?.user?.id || event?.participant?.userId;
+        const hostId = call.state.createdBy?.id;
+        const customCreatorId = call.state.custom?.creatorId;
+        const isSenderHost = Boolean(
+          senderId && (senderId === hostId || senderId === customCreatorId)
+        );
+        if (!isSenderHost) return;
         setIsEndedByHost(true);
         if (data?.endedBy) {
           setEndedByName(data.endedBy);

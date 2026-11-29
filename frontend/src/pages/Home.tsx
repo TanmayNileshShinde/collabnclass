@@ -293,8 +293,8 @@ const Home = () => {
 
     setIsJoining(true);
     try {
-      // url check
-      const urlMatch = rawInput.match(/\/meeting\/([a-zA-Z0-9_-]+)/);
+      // url check (preserve query params such as ?personal=true)
+      const urlMatch = rawInput.match(/\/meeting\/([a-zA-Z0-9_-]+(?:\?[^\s#]*)?)/);
       if (urlMatch && urlMatch[1]) {
         navigate(`/meeting/${urlMatch[1]}`);
         toast({ title: "Connecting to classroom..." });

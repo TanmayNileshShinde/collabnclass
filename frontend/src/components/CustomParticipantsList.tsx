@@ -319,8 +319,10 @@ const CustomParticipantsList = ({
                   {/* Host Individual Mute Button (Only visible to Host on unmuted peers) */}
                   {isHost && !isLocal && !isMuted && (
                     <button
+                      type="button"
+                      aria-label={`Mute ${displayName}`}
                       onClick={() => muteParticipant(participant.userId)}
-                      className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-rose-300 hover:text-white bg-rose-500/20 hover:bg-rose-500/40 border border-rose-500/30 transition-all"
+                      className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 p-1.5 rounded-lg text-rose-300 hover:text-white bg-rose-500/20 hover:bg-rose-500/40 border border-rose-500/30 transition-all"
                       title="Mute this participant"
                     >
                       <VolumeX className="w-3.5 h-3.5" />
