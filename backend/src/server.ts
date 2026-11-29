@@ -11,6 +11,8 @@ const app = express();
 app.set("trust proxy", 1);
 const PORT = process.env.PORT || 4000;
 
+const vercelTeamSlug = process.env.VERCEL_TEAM_SLUG?.trim();
+
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   "http://localhost:5173",
@@ -25,11 +27,25 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, callback) => {
+      const isDev = process.env.NODE_ENV !== "production";
+      const escapedSlug = vercelTeamSlug
+        ? vercelTeamSlug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        : "";
+      const isAllowedTeamPreview = Boolean(
+        escapedSlug &&
+          new RegExp(
+            `^https:\\/\\/(collabclass|collabnclass)(?:-[a-z0-9-]+)?-${escapedSlug}\\.vercel\\.app$`,
+            "i"
+          ).test(origin || "")
+      );
       if (
         !origin ||
         allowedOrigins.includes(origin) ||
-        /^https:\/\/(collabclass|collabnclass)(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(origin) ||
-        /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?$/.test(origin)
+        isAllowedTeamPreview ||
+        (isDev &&
+          /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?$/.test(
+            origin
+          ))
       ) {
         callback(null, true);
       } else {

@@ -115,9 +115,20 @@ export const ClassroomProvider: React.FC<{ children: ReactNode }> = ({
       const customData = payload.custom || payload;
       if (!eventType) return;
 
+      const senderUserId = event.user?.id || event.participant?.userId;
+      const callCreatorId = call.state.createdBy?.id;
+      const customCreatorId = call.state.custom?.creatorId;
+      const isSenderHost = Boolean(
+        senderUserId && (senderUserId === callCreatorId || senderUserId === customCreatorId)
+      );
+
       if (eventType === "classroom-hand-raise") {
+        if (customData.targetId && customData.targetId !== userId) return;
         const { userId: eventUserId, userName, userImage, isRaised, raisedAt } = customData;
-        if (!eventUserId) return;
+        if (!eventUserId || !senderUserId) return;
+        if (senderUserId !== eventUserId && !(isRaised === false && isSenderHost)) return;
+
+        const wasAlreadyRaised = raisedHandsRef.current.has(eventUserId);
 
         setRaisedHands((prev) => {
           const next = new Map(prev);
@@ -135,7 +146,7 @@ export const ClassroomProvider: React.FC<{ children: ReactNode }> = ({
         });
 
         // hand notification (kept outside state updater to avoid StrictMode double-fire)
-        if (isRaised && eventUserId !== userId) {
+        if (isRaised && eventUserId !== userId && !customData.isSync && !wasAlreadyRaised) {
           playHandRaiseChime();
           toast({
             title: "✋ Hand Raised",
@@ -143,8 +154,10 @@ export const ClassroomProvider: React.FC<{ children: ReactNode }> = ({
           });
         }
       } else if (eventType === "classroom-lower-all-hands") {
+        if (!isSenderHost) return;
         setRaisedHands(new Map());
       } else if (eventType === "classroom-mute-all") {
+        if (!isSenderHost) return;
         if (!isHostRef.current) {
           toast({
             title: "🔇 Microphones Muted",
@@ -164,6 +177,8 @@ export const ClassroomProvider: React.FC<{ children: ReactNode }> = ({
                 userImage: myInfo.userImage,
                 isRaised: true,
                 raisedAt: myInfo.raisedAt,
+                targetId: customData.requesterId,
+                isSync: true,
               },
             })
             .catch(() => {});

@@ -68,10 +68,11 @@ const handleGitHubError = (res: Response, error: unknown, defaultMsg: string) =>
   const axiosErr = error as AxiosError<{ message?: string }>;
   const statusCode = axiosErr.response?.status || 500;
   const isRateLimit =
-    statusCode === 403 &&
-    (axiosErr.response?.headers?.["x-ratelimit-remaining"] === "0" ||
-      (typeof axiosErr.response?.data?.message === "string" &&
-        axiosErr.response.data.message.toLowerCase().includes("rate limit")));
+    statusCode === 429 ||
+    (statusCode === 403 &&
+      (axiosErr.response?.headers?.["x-ratelimit-remaining"] === "0" ||
+        (typeof axiosErr.response?.data?.message === "string" &&
+          axiosErr.response.data.message.toLowerCase().includes("rate limit"))));
 
   const resetHeader = axiosErr.response?.headers?.["x-ratelimit-reset"];
   let retryAfterSeconds: number | undefined;
@@ -132,10 +133,14 @@ router.get(
       if (segments.some((seg) => seg === "." || seg === "..")) {
         return res.status(400).json({ error: "Invalid path: directory traversal is not allowed" });
       }
+      const refParam = typeof req.query.ref === "string" ? req.query.ref.trim() : "";
+      if (refParam && (refParam.length > 120 || !/^[a-zA-Z0-9._/-]+$/.test(refParam))) {
+        return res.status(400).json({ error: "Invalid branch or ref parameter" });
+      }
       const normalizedPath = segments.join("/");
       const encodedPath = segments.map((seg) => encodeURIComponent(seg)).join("/");
       const scope = req.userId || "anon";
-      const cacheKey = `${scope}:contents:${owner.toLowerCase()}:${cleanRepo.toLowerCase()}:${normalizedPath}`;
+      const cacheKey = `${scope}:contents:${owner.toLowerCase()}:${cleanRepo.toLowerCase()}:${refParam || "default"}:${normalizedPath}`;
 
       const cached = getCached(cacheKey);
       if (cached) {
@@ -155,7 +160,11 @@ router.get(
         headers["Authorization"] = `Bearer ${githubToken}`;
       }
 
-      const response = await axios.get(githubApiUrl, { headers, timeout: 10000 });
+      const response = await axios.get(githubApiUrl, {
+        headers,
+        params: refParam ? { ref: refParam } : undefined,
+        timeout: 10000,
+      });
       setCache(cacheKey, response.data);
       res.json(response.data);
     } catch (error: unknown) {
@@ -175,8 +184,12 @@ router.get("/repo/:owner/:repo/contents", verifyAuth, async (req: Request, res: 
     if (!isValidRepoIdentifier(owner) || !isValidRepoIdentifier(cleanRepo)) {
       return res.status(400).json({ error: "Invalid repository owner or name." });
     }
+    const refParam = typeof req.query.ref === "string" ? req.query.ref.trim() : "";
+    if (refParam && (refParam.length > 120 || !/^[a-zA-Z0-9._/-]+$/.test(refParam))) {
+      return res.status(400).json({ error: "Invalid branch or ref parameter" });
+    }
     const scope = req.userId || "anon";
-    const cacheKey = `${scope}:contents:${owner.toLowerCase()}:${cleanRepo.toLowerCase()}:root`;
+    const cacheKey = `${scope}:contents:${owner.toLowerCase()}:${cleanRepo.toLowerCase()}:${refParam || "default"}:root`;
 
     const cached = getCached(cacheKey);
     if (cached) {
@@ -194,7 +207,11 @@ router.get("/repo/:owner/:repo/contents", verifyAuth, async (req: Request, res: 
       headers["Authorization"] = `Bearer ${githubToken}`;
     }
 
-    const response = await axios.get(githubApiUrl, { headers, timeout: 10000 });
+    const response = await axios.get(githubApiUrl, {
+      headers,
+      params: refParam ? { ref: refParam } : undefined,
+      timeout: 10000,
+    });
     setCache(cacheKey, response.data);
     res.json(response.data);
   } catch (error: unknown) {

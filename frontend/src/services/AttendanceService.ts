@@ -10,53 +10,69 @@ export interface AttendanceRecord {
 }
 
 class AttendanceService {
+  private static pendingJoins = new Map<string, Promise<AttendanceRecord | null>>();
+
   // join record
   static async recordJoin(meetingId: string, userId: string, userName: string) {
-    try {
-      if (!isSupabaseConfigured) {
-        console.warn('Supabase is not fully configured, skipping attendance tracking.');
-        return null;
-      }
-
-      // active session
-      const { data: existingRecords, error: checkError } = await supabase
-        .from('meeting_attendance')
-        .select('*')
-        .eq('meeting_id', meetingId)
-        .eq('user_id', userId)
-        .is('left_at', null)
-        .limit(1);
-
-      if (checkError) {
-        console.warn('Error checking existing attendance session:', checkError);
-      }
-
-      if (existingRecords && existingRecords.length > 0) {
-        return existingRecords[0];
-      }
-
-      const { data, error } = await supabase
-        .from('meeting_attendance')
-        .insert({
-          meeting_id: meetingId,
-          user_id: userId,
-          user_name: userName,
-          joined_at: new Date().toISOString(),
-          left_at: null,
-        })
-        .select()
-        .maybeSingle();
-
-      if (error) {
-        console.error('Error recording join:', error);
-        return null;
-      }
-
-      return data;
-    } catch (error) {
-      console.error('Failed to record join:', error);
-      return null;
+    const key = `${meetingId}:${userId}`;
+    const existingPending = AttendanceService.pendingJoins.get(key);
+    if (existingPending) {
+      return existingPending;
     }
+
+    const joinPromise = (async (): Promise<AttendanceRecord | null> => {
+      try {
+        if (!isSupabaseConfigured) {
+          console.warn('Supabase is not fully configured, skipping attendance tracking.');
+          return null;
+        }
+
+        // active session
+        const { data: existingRecords, error: checkError } = await supabase
+          .from('meeting_attendance')
+          .select('*')
+          .eq('meeting_id', meetingId)
+          .eq('user_id', userId)
+          .is('left_at', null)
+          .limit(1);
+
+        if (checkError) {
+          console.warn('Error checking existing attendance session:', checkError);
+          return null;
+        }
+
+        if (existingRecords && existingRecords.length > 0) {
+          return existingRecords[0];
+        }
+
+        const { data, error } = await supabase
+          .from('meeting_attendance')
+          .insert({
+            meeting_id: meetingId,
+            user_id: userId,
+            user_name: userName,
+            joined_at: new Date().toISOString(),
+            left_at: null,
+          })
+          .select()
+          .maybeSingle();
+
+        if (error) {
+          console.error('Error recording join:', error);
+          return null;
+        }
+
+        return data;
+      } catch (error) {
+        console.error('Failed to record join:', error);
+        return null;
+      } finally {
+        AttendanceService.pendingJoins.delete(key);
+      }
+    })();
+
+    AttendanceService.pendingJoins.set(key, joinPromise);
+    return joinPromise;
   }
 
   // leave record

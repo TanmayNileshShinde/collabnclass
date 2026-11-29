@@ -13,6 +13,7 @@ const StreamVideoProvider = ({ children }: { children: ReactNode }) => {
   const { getToken } = useAuth();
   const userRef = useRef(user);
   const getTokenRef = useRef(getToken);
+  const disconnectPromiseRef = useRef<Promise<void>>(Promise.resolve());
   userRef.current = user;
   getTokenRef.current = getToken;
 
@@ -22,6 +23,7 @@ const StreamVideoProvider = ({ children }: { children: ReactNode }) => {
     if (!API_KEY || !isLoaded || !userId) return;
 
     let cancelled = false;
+    let client: StreamVideoClient | undefined;
     const currentUser = userRef.current;
 
     const tokenProvider = async () => {
@@ -71,28 +73,38 @@ const StreamVideoProvider = ({ children }: { children: ReactNode }) => {
       return userId;
     };
 
-    const client = new StreamVideoClient({
-      apiKey: API_KEY,
-      user: {
-        id: userId,
-        name: getUserDisplayName(),
-        image: currentUser?.imageUrl,
-      },
-      tokenProvider,
-      options: {
-        enableWSFallback: true,
-      },
-    });
+    disconnectPromiseRef.current.finally(() => {
+      if (cancelled) return;
+      client = new StreamVideoClient({
+        apiKey: API_KEY,
+        user: {
+          id: userId,
+          name: getUserDisplayName(),
+          image: currentUser?.imageUrl,
+        },
+        tokenProvider,
+        options: {
+          enableWSFallback: true,
+        },
+      });
 
-    if (!cancelled) {
+      if (cancelled) {
+        client.disconnectUser().catch((err) => {
+          console.error("Error disconnecting Stream client:", err);
+        });
+        return;
+      }
       setVideoClient(client);
-    }
+    });
 
     return () => {
       cancelled = true;
-      client.disconnectUser().catch((err) => {
-        console.error("Error disconnecting Stream client:", err);
-      });
+      const activeClient = client;
+      if (activeClient) {
+        disconnectPromiseRef.current = activeClient.disconnectUser().catch((err) => {
+          console.error("Error disconnecting Stream client:", err);
+        });
+      }
       setVideoClient(undefined);
     };
   }, [isLoaded, userId]);

@@ -27,9 +27,11 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  const handleSendMessage = () => {
+  const isSendingRef = useRef(false);
+
+  const handleSendMessage = async () => {
     const trimmed = inputMessage.trim();
-    if (!trimmed || !user) return;
+    if (!trimmed || !user || isSendingRef.current) return;
 
     if (trimmed.length > 2000) {
       toast({
@@ -40,14 +42,27 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
       return;
     }
 
-    sendMessage({
-      userId: user.id,
-      userName: user.username || user.fullName || user.firstName || user.id,
-      userImage: user.imageUrl,
-      text: trimmed,
-    });
+    isSendingRef.current = true;
+    try {
+      const sent = await sendMessage({
+        userId: user.id,
+        userName: user.username || user.fullName || user.firstName || user.id,
+        userImage: user.imageUrl,
+        text: trimmed,
+      });
 
-    setInputMessage("");
+      if (sent) {
+        setInputMessage("");
+      } else {
+        toast({
+          title: "Failed to send message",
+          description: "Please check your connection and try again.",
+          variant: "destructive",
+        });
+      }
+    } finally {
+      isSendingRef.current = false;
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {

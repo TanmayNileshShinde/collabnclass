@@ -14,11 +14,42 @@ export interface ChatMessage {
 
 interface ChatContextType {
   messages: ChatMessage[];
-  sendMessage: (message: Omit<ChatMessage, 'id' | 'timestamp'>) => void;
+  sendMessage: (message: Omit<ChatMessage, 'id' | 'timestamp'>) => Promise<boolean>;
   clearMessages: () => void;
 }
 
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
+
+const safeCacheSave = (key: string | null, list: ChatMessage[]) => {
+  if (!key) return;
+  try {
+    localStorage.setItem(key, JSON.stringify(list));
+  } catch (err) {
+    console.warn("Failed to cache chat messages:", err);
+  }
+};
+
+const hydrateChatMessage = (raw: any): ChatMessage | null => {
+  if (
+    !raw ||
+    typeof raw.id !== "string" ||
+    typeof raw.userId !== "string" ||
+    typeof raw.userName !== "string" ||
+    typeof raw.text !== "string"
+  ) {
+    return null;
+  }
+  const parsedDate = new Date(raw.timestamp);
+  if (isNaN(parsedDate.getTime())) return null;
+  return {
+    id: raw.id,
+    userId: raw.userId,
+    userName: raw.userName,
+    userImage: typeof raw.userImage === "string" ? raw.userImage : undefined,
+    text: raw.text,
+    timestamp: parsedDate,
+  };
+};
 
 export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const call = useCall();
@@ -37,10 +68,9 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (cached) {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed)) {
-          const hydrated = parsed.map((m: any) => ({
-            ...m,
-            timestamp: new Date(m.timestamp),
-          }));
+          const hydrated = parsed
+            .map(hydrateChatMessage)
+            .filter((m): m is ChatMessage => m !== null);
           setMessages(hydrated);
         }
       }
@@ -85,9 +115,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
             const combined = [...prev, ...newEntries].sort(
               (a, b) => a.timestamp.getTime() - b.timestamp.getTime()
             );
-            if (storageKey) {
-              localStorage.setItem(storageKey, JSON.stringify(combined));
-            }
+            safeCacheSave(storageKey, combined);
             return combined;
           });
         }
@@ -111,21 +139,18 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!event) return;
       const custom = event.custom || event;
       if (!custom || !custom.type) return;
+      const senderId = event.user?.id || event.participant?.userId;
 
       // receive message
       if (custom.type === "chat-message" && custom.message) {
-        const msg = custom.message;
-        const newMsg: ChatMessage = {
-          ...msg,
-          timestamp: new Date(msg.timestamp),
-        };
+        if (!senderId || custom.message.userId !== senderId) return;
+        const newMsg = hydrateChatMessage(custom.message);
+        if (!newMsg) return;
 
         setMessages((prev) => {
           if (prev.some((m) => m.id === newMsg.id)) return prev;
           const updated = [...prev, newMsg];
-          if (storageKey) {
-            localStorage.setItem(storageKey, JSON.stringify(updated));
-          }
+          safeCacheSave(storageKey, updated);
           return updated;
         });
       }
@@ -153,21 +178,30 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setMessages((prev) => {
             const existingIds = new Set(prev.map((m) => m.id));
             const fresh = custom.messages
-              .filter((m: any) => !existingIds.has(m.id))
-              .map((m: any) => ({
-                ...m,
-                timestamp: new Date(m.timestamp),
-              }));
+              .map(hydrateChatMessage)
+              .filter((m: ChatMessage | null): m is ChatMessage => m !== null && !existingIds.has(m.id));
 
             if (fresh.length === 0) return prev;
             const merged = [...prev, ...fresh].sort(
               (a, b) => a.timestamp.getTime() - b.timestamp.getTime()
             );
-            if (storageKey) {
-              localStorage.setItem(storageKey, JSON.stringify(merged));
-            }
+            safeCacheSave(storageKey, merged);
             return merged;
           });
+        }
+      }
+
+      // clear event
+      if (custom.type === "chat-clear") {
+        const hostId = call.state.createdBy?.id || call.state.custom?.creatorId;
+        if (!senderId || senderId !== hostId) return;
+        setMessages([]);
+        if (storageKey) {
+          try {
+            localStorage.removeItem(storageKey);
+          } catch {
+            // ignore storage removal errors
+          }
         }
       }
     };
@@ -186,8 +220,8 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [call, user?.id, storageKey]);
 
   // send message
-  const sendMessage = useCallback(async (messageData: Omit<ChatMessage, 'id' | 'timestamp'>) => {
-    if (!call) return;
+  const sendMessage = useCallback(async (messageData: Omit<ChatMessage, 'id' | 'timestamp'>): Promise<boolean> => {
+    if (!call || !user) return false;
 
     const generateSafeId = () => {
       if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -198,6 +232,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const message: ChatMessage = {
       ...messageData,
+      userId: user.id,
       id: generateSafeId(),
       timestamp: new Date(),
     };
@@ -214,17 +249,16 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       // optimistic append
       setMessages((prev) => {
+        if (prev.some((m) => m.id === message.id)) return prev;
         const updated = [...prev, message];
-        if (storageKey) {
-          localStorage.setItem(storageKey, JSON.stringify(updated));
-        }
+        safeCacheSave(storageKey, updated);
         return updated;
       });
 
       // save supabase
       if (isSupabaseConfigured && call.id) {
         try {
-          await supabase.from('meeting_messages').insert({
+          const { error: dbError } = await supabase.from('meeting_messages').insert({
             id: message.id,
             meeting_id: call.id,
             user_id: message.userId,
@@ -233,22 +267,34 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
             text: message.text,
             created_at: message.timestamp.toISOString(),
           });
+          if (dbError) {
+            console.warn("Supabase message persist error:", dbError);
+          }
         } catch (dbErr) {
           console.warn("Supabase message persist error:", dbErr);
         }
       }
+      return true;
     } catch (err) {
       console.error("Failed to send message", err);
+      return false;
     }
-  }, [call, storageKey]);
+  }, [call, user, storageKey]);
 
   // clear messages
   const clearMessages = useCallback(() => {
     setMessages([]);
     if (storageKey) {
-      localStorage.removeItem(storageKey);
+      try {
+        localStorage.removeItem(storageKey);
+      } catch {
+        // ignore storage removal errors
+      }
     }
     if (call) {
+      call.sendCustomEvent({
+        type: "chat-clear",
+      }).catch(console.error);
       call.update({
         custom: {
           ...call.state.custom,
