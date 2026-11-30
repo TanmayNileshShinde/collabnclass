@@ -372,29 +372,35 @@ const MeetingRoomContent = () => {
     if (hasInitializedMediaRef.current) return;
     hasInitializedMediaRef.current = true;
 
-    const isJoinMuted = window.sessionStorage.getItem("join_muted") === "true";
+    const isCamMuted =
+      window.sessionStorage.getItem("join_camera_muted") === "true" ||
+      window.sessionStorage.getItem("join_muted") === "true";
+    const isMicMuted =
+      window.sessionStorage.getItem("join_mic_muted") === "true" ||
+      window.sessionStorage.getItem("join_muted") === "true";
+    window.sessionStorage.removeItem("join_camera_muted");
+    window.sessionStorage.removeItem("join_mic_muted");
     window.sessionStorage.removeItem("join_muted");
-    if (isJoinMuted) {
-      call.camera.disable().catch(console.warn);
-      call.microphone.disable().catch(console.warn);
-      return;
-    }
 
     const initJoinedMedia = async () => {
       try {
-        if (call.camera.state.status !== "enabled") {
+        if (isCamMuted) {
+          await call.camera.disable().catch(console.warn);
+        } else if (call.camera.state.status !== "enabled") {
           await call.camera.enable();
         }
       } catch (err) {
-        console.warn("Failed to enable camera on join:", err);
+        console.warn("Failed to configure camera on join:", err);
       }
 
       try {
-        if (call.microphone.state.status !== "enabled") {
+        if (isMicMuted) {
+          await call.microphone.disable().catch(console.warn);
+        } else if (call.microphone.state.status !== "enabled") {
           await call.microphone.enable();
         }
       } catch (err) {
-        console.warn("Failed to enable microphone on join:", err);
+        console.warn("Failed to configure microphone on join:", err);
       }
     };
 
