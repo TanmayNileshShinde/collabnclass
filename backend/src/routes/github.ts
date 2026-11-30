@@ -162,7 +162,11 @@ router.get(
         return res.json(cached);
       }
 
-      const githubApiUrl = `https://api.github.com/repos/${owner}/${cleanRepo}/contents/${path}`;
+      const encodedPath = path
+        .split("/")
+        .map((segment) => encodeURIComponent(segment))
+        .join("/");
+      const githubApiUrl = `https://api.github.com/repos/${owner}/${cleanRepo}/contents/${encodedPath}`;
       const headers: Record<string, string> = {
         Accept: "application/vnd.github.v3+json",
         "User-Agent": "CollabClass-App",
