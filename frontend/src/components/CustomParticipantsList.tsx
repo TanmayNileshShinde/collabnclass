@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { useCallStateHooks, useCall } from "@stream-io/video-react-sdk";
+import { useCallStateHooks, useCall, SfuModels } from "@stream-io/video-react-sdk";
 import { useUser } from "@clerk/clerk-react";
 import {
   X,
@@ -27,9 +27,10 @@ const CustomParticipantsList = ({
 }: CustomParticipantsListProps) => {
   const { user } = useUser();
   const call = useCall();
-  const { useParticipants, useLocalParticipant } = useCallStateHooks();
+  const { useParticipants, useLocalParticipant, useMicrophoneState } = useCallStateHooks();
   const participants = useParticipants();
   const localParticipant = useLocalParticipant();
+  const { isMute: isLocalMicMuted } = useMicrophoneState();
   const [searchQuery, setSearchQuery] = useState("");
 
   const {
@@ -207,7 +208,10 @@ const CustomParticipantsList = ({
 
             const handInfo = raisedHands.get(participant.userId);
             const hasHandRaised = !!handInfo;
-            const isMuted = !participant.audioStream;
+            const isMuted = isLocal
+              ? Boolean(isLocalMicMuted)
+              : !participant.publishedTracks?.includes(SfuModels.TrackType.AUDIO) &&
+                !participant.audioStream;
             const isPinned = !!participant.pin;
 
             return (

@@ -405,22 +405,24 @@ const MeetingSetup = ({ setIsSetupComplete }: MeetingSetupProps) => {
     try {
       setIsJoining(true);
       await call.join();
-      if (!isMicCamToggled) {
-        window.sessionStorage.removeItem("join_muted");
-        if (isCameraMuted) {
-          await call.camera.disable().catch(console.warn);
-        } else if (call.camera.state.status !== "enabled") {
-          await call.camera.enable().catch(console.warn);
-        }
-        if (isMicMuted) {
-          await call.microphone.disable().catch(console.warn);
-        } else if (call.microphone.state.status !== "enabled") {
-          await call.microphone.enable().catch(console.warn);
-        }
-      } else {
+      const camMuted = isMicCamToggled || isCameraMuted;
+      const micMuted = isMicCamToggled || isMicMuted;
+      window.sessionStorage.setItem("join_camera_muted", camMuted ? "true" : "false");
+      window.sessionStorage.setItem("join_mic_muted", micMuted ? "true" : "false");
+      if (isMicCamToggled) {
         window.sessionStorage.setItem("join_muted", "true");
+      } else {
+        window.sessionStorage.removeItem("join_muted");
+      }
+      if (camMuted) {
         await call.camera.disable().catch(console.warn);
+      } else if (call.camera.state.status !== "enabled") {
+        await call.camera.enable().catch(console.warn);
+      }
+      if (micMuted) {
         await call.microphone.disable().catch(console.warn);
+      } else if (call.microphone.state.status !== "enabled") {
+        await call.microphone.enable().catch(console.warn);
       }
       setIsSetupComplete(true);
     } catch (error) {
