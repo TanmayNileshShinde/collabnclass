@@ -115,7 +115,8 @@ router.post("/token", verifyAuth, async (req: Request, res: Response) => {
       });
     }
 
-    const expirationTime = Math.floor(Date.now() / 1000) + 3600;
+    // 24-hour token TTL to ensure uninterrupted long lectures, labs, and recording sessions
+    const expirationTime = Math.floor(Date.now() / 1000) + 24 * 3600;
     const issuedAt = Math.floor(Date.now() / 1000) - 60;
 
     // admin token
