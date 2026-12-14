@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
 import Loader from "./Loader";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
-import { RefreshCw, Users, Clock, LogIn, LogOut, AlertCircle } from "lucide-react";
+import { RefreshCw, Users, Clock, LogIn, LogOut, AlertCircle, Download } from "lucide-react";
 
 interface AttendanceRecord {
   id: string;
@@ -99,6 +99,29 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
   };
 
   const stillInMeeting = attendance.filter(r => !r.left_at).length;
+
+  const handleExportCsv = () => {
+    if (attendance.length === 0) return;
+    const escapeCsv = (val: string) => `"${String(val).replace(/"/g, '""')}"`;
+    const headers = ["Participant", "User ID", "Joined At", "Left At", "Duration"];
+    const rows = attendance.map((rec) => [
+      escapeCsv(rec.user_name || "Unknown"),
+      escapeCsv(rec.user_id || ""),
+      escapeCsv(formatTime(rec.joined_at)),
+      escapeCsv(rec.left_at ? formatTime(rec.left_at) : "Still in meeting"),
+      escapeCsv(calculateDuration(rec.joined_at, rec.left_at) ?? "Active"),
+    ]);
+    const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `attendance-${meetingId || "meeting"}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
 
   useEffect(() => {
     if (isOpen && meetingId) fetchAttendance();
@@ -442,6 +465,16 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
                   >
                     <RefreshCw size={12} />
                     Refresh
+                  </button>
+                  <button
+                    className="am-refresh-btn"
+                    style={{ marginLeft: 0, opacity: attendance.length === 0 ? 0.45 : 1, cursor: attendance.length === 0 ? 'not-allowed' : 'pointer' }}
+                    onClick={handleExportCsv}
+                    disabled={attendance.length === 0}
+                    title="Export attendance as CSV"
+                  >
+                    <Download size={12} />
+                    Export CSV
                   </button>
                 </div>
 
