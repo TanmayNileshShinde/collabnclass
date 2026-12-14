@@ -130,48 +130,43 @@ router.post("/chatbot", verifyAuth, async (req: Request, res: Response) => {
 
     Be concise, friendly, and helpful. Keep responses under 150 words when possible.`;
 
-    // groq api with graceful fallback for model availability or transient 5xx failures
+    // groq api with graceful fallback for rate limits (429), model availability, or transient 5xx failures
     let completion;
+    let usedModel = "llama-3.3-70b-versatile";
+    const requestOptions = { timeout: 15000 };
+    const payload = {
+      messages: [
+        { role: "system" as const, content: systemPrompt },
+        ...contextMessages,
+      ],
+      max_tokens: 500,
+      temperature: 0.7,
+    };
     try {
-      completion = await groq.chat.completions.create({
-        model: "llama-3.3-70b-versatile",
-        messages: [
-          {
-            role: "system",
-            content: systemPrompt,
-          },
-          ...contextMessages,
-        ],
-        max_tokens: 500,
-        temperature: 0.7,
-      });
+      completion = await groq.chat.completions.create(
+        { model: usedModel, ...payload },
+        requestOptions
+      );
     } catch (groqErr: any) {
       const status = groqErr?.status;
       const shouldRetryFallback =
-        !status || status >= 500 || status === 404;
+        !status || status >= 500 || status === 404 || status === 429;
       if (!shouldRetryFallback) {
         throw groqErr;
       }
       console.warn("Primary Groq model failed, trying fallback model:", groqErr);
-      completion = await groq.chat.completions.create({
-        model: "llama-3.1-8b-instant",
-        messages: [
-          {
-            role: "system",
-            content: systemPrompt,
-          },
-          ...contextMessages,
-        ],
-        max_tokens: 500,
-        temperature: 0.7,
-      });
+      usedModel = "llama-3.1-8b-instant";
+      completion = await groq.chat.completions.create(
+        { model: usedModel, ...payload },
+        requestOptions
+      );
     }
 
     const response =
       completion.choices[0]?.message?.content ||
       "I'm here to help with your meeting! What would you like to know?";
 
-    res.json({ response });
+    res.json({ response, model: usedModel });
   } catch (error: any) {
     console.error("Chatbot error:", error);
     const isRateLimit =
