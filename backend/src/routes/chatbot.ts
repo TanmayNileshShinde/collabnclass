@@ -65,6 +65,12 @@ const checkRateLimit = (key: string): { allowed: boolean; retryAfter?: number } 
   return { allowed: true };
 };
 
+// Short cooldown when primary model hits 429 so subsequent requests skip straight to fallback
+const PRIMARY_MODEL = "llama-3.3-70b-versatile";
+const FALLBACK_MODEL = "llama-3.1-8b-instant";
+const MODEL_COOLDOWN_MS = 60 * 1000;
+let primaryCooldownUntil = 0;
+
 // Chat endpoint with authentication & rate limiting
 router.post("/chatbot", verifyAuth, async (req: Request, res: Response) => {
   try {
@@ -130,9 +136,11 @@ router.post("/chatbot", verifyAuth, async (req: Request, res: Response) => {
 
     Be concise, friendly, and helpful. Keep responses under 150 words when possible.`;
 
-    // groq api with graceful fallback for rate limits (429), model availability, or transient 5xx failures
+    // groq api with graceful fallback & cooldown for rate limits (429), model availability, or transient 5xx failures
+    const primaryInCooldown = Date.now() < primaryCooldownUntil;
     let completion;
-    let usedModel = "llama-3.3-70b-versatile";
+    let usedModel = primaryInCooldown ? FALLBACK_MODEL : PRIMARY_MODEL;
+    let usedFallback = primaryInCooldown;
     const requestOptions = { timeout: 15000 };
     const payload = {
       messages: [
@@ -142,31 +150,42 @@ router.post("/chatbot", verifyAuth, async (req: Request, res: Response) => {
       max_tokens: 500,
       temperature: 0.7,
     };
-    try {
+    if (primaryInCooldown) {
       completion = await groq.chat.completions.create(
-        { model: usedModel, ...payload },
+        { model: FALLBACK_MODEL, ...payload },
         requestOptions
       );
-    } catch (groqErr: any) {
-      const status = groqErr?.status;
-      const shouldRetryFallback =
-        !status || status >= 500 || status === 404 || status === 429;
-      if (!shouldRetryFallback) {
-        throw groqErr;
+    } else {
+      try {
+        completion = await groq.chat.completions.create(
+          { model: usedModel, ...payload },
+          requestOptions
+        );
+      } catch (groqErr: any) {
+        const status = groqErr?.status;
+        const shouldRetryFallback =
+          !status || status >= 500 || status === 404 || status === 429;
+        if (!shouldRetryFallback) {
+          throw groqErr;
+        }
+        if (status === 429) {
+          primaryCooldownUntil = Date.now() + MODEL_COOLDOWN_MS;
+        }
+        console.warn("Primary Groq model failed, trying fallback model:", groqErr);
+        usedModel = FALLBACK_MODEL;
+        usedFallback = true;
+        completion = await groq.chat.completions.create(
+          { model: usedModel, ...payload },
+          requestOptions
+        );
       }
-      console.warn("Primary Groq model failed, trying fallback model:", groqErr);
-      usedModel = "llama-3.1-8b-instant";
-      completion = await groq.chat.completions.create(
-        { model: usedModel, ...payload },
-        requestOptions
-      );
     }
 
     const response =
       completion.choices[0]?.message?.content ||
       "I'm here to help with your meeting! What would you like to know?";
 
-    res.json({ response, model: usedModel });
+    res.json({ response, model: usedModel, usedFallback });
   } catch (error: any) {
     console.error("Chatbot error:", error);
     const isRateLimit =
