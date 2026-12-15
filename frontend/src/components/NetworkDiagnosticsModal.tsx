@@ -65,6 +65,16 @@ export const NetworkDiagnosticsModal: React.FC<NetworkDiagnosticsModalProps> = (
     };
   }, []);
 
+  // close modal on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   // monitor audio
   useEffect(() => {
     if (!isOpen || isMicMuted || !micStream) {
@@ -75,7 +85,7 @@ export const NetworkDiagnosticsModal: React.FC<NetworkDiagnosticsModalProps> = (
     let audioContext: AudioContext | null = null;
     let analyser: AnalyserNode | null = null;
     let source: MediaStreamAudioSourceNode | null = null;
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
 
     try {
       const AudioCtx =
@@ -111,7 +121,9 @@ export const NetworkDiagnosticsModal: React.FC<NetworkDiagnosticsModalProps> = (
     }
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
       if (source) source.disconnect();
       if (audioContext && audioContext.state !== "closed") {
         audioContext.close().catch(() => {});
@@ -173,7 +185,15 @@ export const NetworkDiagnosticsModal: React.FC<NetworkDiagnosticsModalProps> = (
   const connectionQuality = localParticipant?.connectionQuality || "excellent";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Stage Telemetry and Hardware Diagnostics"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200"
+    >
       <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-[rgba(0,180,255,0.28)] bg-[#040e1c]/95 p-6 text-white shadow-[0_0_50px_rgba(0,180,255,0.2)]">
         {/* Ambient Top Glow */}
         <div
