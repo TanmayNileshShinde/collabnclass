@@ -20,10 +20,26 @@ const getCached = (key: string): unknown | null => {
   const entry = githubCache.get(key);
   if (!entry) return null;
   if (Date.now() > entry.expiresAt) {
-    githubCache.delete(key);
     return null;
   }
   return entry.data;
+};
+
+const getStaleCached = (key: string): unknown | null => {
+  const entry = githubCache.get(key);
+  return entry ? entry.data : null;
+};
+
+const isValidRefParam = (ref: string): boolean => {
+  if (!ref) return true;
+  return (
+    ref.length <= 120 &&
+    /^[a-zA-Z0-9._/-]+$/.test(ref) &&
+    !ref.includes("..") &&
+    !ref.includes("//") &&
+    !ref.startsWith("/") &&
+    !ref.endsWith("/")
+  );
 };
 
 const MAX_CACHE_ENTRIES = 1000;
@@ -134,7 +150,7 @@ router.get(
         return res.status(400).json({ error: "Invalid path: directory traversal is not allowed" });
       }
       const refParam = typeof req.query.ref === "string" ? req.query.ref.trim() : "";
-      if (refParam && (refParam.length > 120 || !/^[a-zA-Z0-9._/-]+$/.test(refParam))) {
+      if (!isValidRefParam(refParam)) {
         return res.status(400).json({ error: "Invalid branch or ref parameter" });
       }
       const normalizedPath = segments.join("/");
@@ -144,6 +160,7 @@ router.get(
 
       const cached = getCached(cacheKey);
       if (cached) {
+        res.setHeader("X-Cache", "HIT");
         return res.json(cached);
       }
 
@@ -160,13 +177,24 @@ router.get(
         headers["Authorization"] = `Bearer ${githubToken}`;
       }
 
-      const response = await axios.get(githubApiUrl, {
-        headers,
-        params: refParam ? { ref: refParam } : undefined,
-        timeout: 10000,
-      });
-      setCache(cacheKey, response.data);
-      res.json(response.data);
+      try {
+        const response = await axios.get(githubApiUrl, {
+          headers,
+          params: refParam ? { ref: refParam } : undefined,
+          timeout: 10000,
+        });
+        setCache(cacheKey, response.data);
+        res.setHeader("X-Cache", "MISS");
+        res.json(response.data);
+      } catch (fetchErr) {
+        const stale = getStaleCached(cacheKey);
+        const status = (fetchErr as AxiosError)?.response?.status;
+        if (stale && (status === 403 || status === 429 || (status && status >= 500))) {
+          res.setHeader("X-Cache", "STALE");
+          return res.json(stale);
+        }
+        throw fetchErr;
+      }
     } catch (error: unknown) {
       handleGitHubError(res, error, "Failed to fetch repository contents");
     }
@@ -185,7 +213,7 @@ router.get("/repo/:owner/:repo/contents", verifyAuth, async (req: Request, res: 
       return res.status(400).json({ error: "Invalid repository owner or name." });
     }
     const refParam = typeof req.query.ref === "string" ? req.query.ref.trim() : "";
-    if (refParam && (refParam.length > 120 || !/^[a-zA-Z0-9._/-]+$/.test(refParam))) {
+    if (!isValidRefParam(refParam)) {
       return res.status(400).json({ error: "Invalid branch or ref parameter" });
     }
     const scope = req.userId || "anon";
