@@ -19,6 +19,10 @@ interface ChatbotMessage {
   text: string;
   isUser: boolean;
   timestamp: Date;
+  model?: string;
+  usedFallback?: boolean;
+  isError?: boolean;
+  retryPrompt?: string;
 }
 
 interface ChatbotProps {
@@ -177,6 +181,8 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
           "I apologize, but I couldn't process that response. Please try rephrasing.",
         isUser: false,
         timestamp: new Date(),
+        model: typeof data.model === "string" ? data.model : undefined,
+        usedFallback: Boolean(data.usedFallback),
       };
 
       setMessages((prev) => [...prev, botMessage]);
@@ -203,6 +209,8 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
         text: displayText,
         isUser: false,
         timestamp: new Date(),
+        isError: true,
+        retryPrompt: textToSend,
       };
 
       setMessages((prev) => [...prev, errorMessage]);
@@ -267,10 +275,32 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
               className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                 message.isUser
                   ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-tr-none shadow-[0_2px_10px_rgba(0,180,255,0.2)]"
+                  : message.isError
+                  ? "bg-red-950/50 text-red-100 rounded-tl-none border border-red-500/30 shadow-sm"
                   : "bg-[#0c1a2e]/95 text-neutral-100 rounded-tl-none border border-[rgba(0,180,255,0.16)] shadow-sm"
               }`}
             >
               <MarkdownContent content={message.text} isUser={message.isUser} />
+              {!message.isUser && (message.model || message.retryPrompt) && (
+                <div className="mt-2 pt-1.5 border-t border-white/[0.06] flex items-center justify-between gap-2 text-[10px] font-mono text-neutral-400">
+                  {message.model && (
+                    <span className={message.usedFallback ? "text-amber-300/90" : "text-cyan-300/70"}>
+                      {message.usedFallback ? `fallback · ${message.model}` : message.model}
+                    </span>
+                  )}
+                  {message.retryPrompt && (
+                    <button
+                      type="button"
+                      disabled={isLoading}
+                      onClick={() => sendMessage(message.retryPrompt)}
+                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-cyan-300 hover:bg-white/[0.08] disabled:opacity-40"
+                    >
+                      <RotateCcw className="w-2.5 h-2.5" />
+                      <span>Retry</span>
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         ))}
