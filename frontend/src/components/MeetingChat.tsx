@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useCallStateHooks } from "@stream-io/video-react-sdk";
 import { useUser } from "@clerk/clerk-react";
-import { Send, X, MessageSquare } from "lucide-react";
+import { Send, X, MessageSquare, Loader2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { useToast } from "./ui/use-toast";
@@ -28,6 +28,7 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
   }, [messages]);
 
   const isSendingRef = useRef(false);
+  const [isSending, setIsSending] = useState(false);
 
   const handleSendMessage = async () => {
     const trimmed = inputMessage.trim();
@@ -43,6 +44,7 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
     }
 
     isSendingRef.current = true;
+    setIsSending(true);
     try {
       const sent = await sendMessage({
         userId: user.id,
@@ -62,6 +64,7 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
       }
     } finally {
       isSendingRef.current = false;
+      setIsSending(false);
     }
   };
 
@@ -196,22 +199,31 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
 
       {/* Message Input */}
       <div className="p-3 border-t border-[rgba(0,180,255,0.12)] bg-[#020b16]/70">
+        {inputMessage.length > 1500 && (
+          <div className="mb-1.5 flex justify-end px-1 font-mono text-[10px] text-neutral-400">
+            <span className={inputMessage.length >= 1950 ? "text-amber-400" : undefined}>
+              {inputMessage.length} / 2000
+            </span>
+          </div>
+        )}
         <div className="flex gap-2 items-center">
           <Input
             value={inputMessage}
             onChange={(e) => setInputMessage(e.target.value)}
             onKeyDown={handleKeyPress}
+            disabled={isSending}
             placeholder="Type a message..."
             maxLength={2000}
             className="flex-1 h-9 text-xs rounded-xl bg-[#061527]/90 border-[rgba(0,180,255,0.2)] text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-cyan-400"
           />
           <Button
             onClick={handleSendMessage}
-            disabled={!inputMessage.trim()}
+            disabled={!inputMessage.trim() || isSending}
+            aria-label="Send message"
             className="h-9 w-9 p-0 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white disabled:opacity-40 shadow-[0_0_12px_rgba(0,180,255,0.25)] flex-shrink-0"
             size="icon"
           >
-            <Send className="h-4 w-4" />
+            {isSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </Button>
         </div>
       </div>
