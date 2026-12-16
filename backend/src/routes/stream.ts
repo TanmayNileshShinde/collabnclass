@@ -189,6 +189,18 @@ router.delete("/recordings/:recordingId", verifyAuth, async (req: Request, res: 
       });
     }
 
+    if (
+      !/^[a-zA-Z0-9_-]{1,64}$/.test(callType) ||
+      !/^[a-zA-Z0-9_-]{1,128}$/.test(callId) ||
+      filename.includes("..") ||
+      filename.includes("/") ||
+      filename.includes("\\")
+    ) {
+      return res.status(400).json({
+        error: "Invalid callType, callId, or recording filename.",
+      });
+    }
+
     // Verify caller owns or created the target call before deleting its recording
     const callResp = await client.video.call(callType, callId).get();
     const callData = callResp?.call;
@@ -262,11 +274,17 @@ router.delete("/recordings/:recordingId", verifyAuth, async (req: Request, res: 
     });
   } catch (error) {
     console.error("Error deleting recording:", error);
-    const axiosErr = error as AxiosError<{ message?: string }>;
-    const upstreamStatus = axiosErr?.response?.status;
+    const axiosErr = error as AxiosError<{ message?: string }> & {
+      status?: number;
+      metadata?: { statusCode?: number };
+    };
+    const upstreamStatus =
+      axiosErr?.response?.status ?? axiosErr?.status ?? axiosErr?.metadata?.statusCode;
     if (upstreamStatus && upstreamStatus >= 400 && upstreamStatus < 500) {
       return res.status(upstreamStatus).json({
-        error: axiosErr.response?.data?.message || "Recording deletion rejected by Stream API",
+        error:
+          axiosErr.response?.data?.message ||
+          (error instanceof Error ? error.message : "Recording deletion rejected by Stream API"),
       });
     }
     const errorMessage =
