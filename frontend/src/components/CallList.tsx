@@ -79,7 +79,6 @@ const CallList = ({
       case "upcoming": {
         if (currentFilter === "live") return liveCalls;
         if (currentFilter === "scheduled") return upcomingCalls;
-        // sort calls
         return [...liveCalls, ...upcomingCalls];
       }
       default:
@@ -87,7 +86,6 @@ const CallList = ({
     }
   }, [type, endedCalls, recordingEntries, currentFilter, liveCalls, upcomingCalls]);
 
-  // search filter
   const calls = useMemo(() => {
     if (!searchQuery.trim()) return rawCalls;
     const q = searchQuery.toLowerCase().trim();
@@ -256,16 +254,15 @@ const CallList = ({
 
   return (
     <div className="flex flex-col gap-6 w-full">
-      {/* Dynamic Filter Tabs (rendered when not hidden by parent) */}
       {!hideFilterHeader && type === "upcoming" && totalUpcomingCount > 0 && (
-        <div className="flex items-center gap-2 p-1.5 rounded-2xl dark:bg-[#040e1c]/80 bg-white/80 backdrop-blur-xl border dark:border-[rgba(0,180,255,0.18)] border-sky-200/80 max-w-fit shadow-lg">
+        <div className="flex items-center gap-2 p-1.5 rounded-xl dark:bg-[#261C15] bg-[#EFE6D2] border-2 dark:border-[#3A2B22] border-[#C8B9A3] max-w-fit">
           <button
             onClick={() => setFilter("all")}
             className={cn(
-              "flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all",
+              "flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer",
               currentFilter === "all"
-                ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-md border border-cyan-400/40"
-                : "text-neutral-400 hover:text-white hover:bg-white/[0.04]"
+                ? "bg-[#E0672B] text-[#EFE6D2]"
+                : "dark:text-[#B9A791] text-[#5C4938] hover:text-[#1F1711] dark:hover:text-[#EFE6D2]"
             )}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -275,26 +272,23 @@ const CallList = ({
           <button
             onClick={() => setFilter("live")}
             className={cn(
-              "flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all",
+              "flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer",
               currentFilter === "live"
-                ? "bg-rose-500/25 text-rose-200 border border-rose-500/50 shadow-[0_0_15px_rgba(244,63,94,0.35)]"
-                : "text-neutral-400 hover:text-rose-300 hover:bg-rose-500/10"
+                ? "bg-[#B83227] text-[#EFE6D2]"
+                : "dark:text-[#B9A791] text-[#5C4938] hover:text-[#B83227]"
             )}
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
-            </span>
+            <span className="h-2 w-2 rounded-full bg-current" />
             <span>Live Now ({liveCalls.length})</span>
           </button>
 
           <button
             onClick={() => setFilter("scheduled")}
             className={cn(
-              "flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all",
+              "flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer",
               currentFilter === "scheduled"
-                ? "bg-cyan-500/25 text-cyan-200 border border-cyan-500/50 shadow-[0_0_15px_rgba(0,220,255,0.25)]"
-                : "text-neutral-400 hover:text-cyan-300 hover:bg-cyan-500/10"
+                ? "bg-[#245C52] text-[#EFE6D2]"
+                : "dark:text-[#B9A791] text-[#5C4938] hover:text-[#245C52]"
             )}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -303,7 +297,6 @@ const CallList = ({
         </div>
       )}
 
-      {/* Grid of Meeting Cards */}
       <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
         {calls && calls.length > 0 ? (
           calls.map((meeting: Call | CallRecording) => {
@@ -393,27 +386,21 @@ const CallList = ({
             );
           })
         ) : (
-          /* High-End Cyberpunk Empty State */
-          <div className="col-span-full flex flex-col items-center justify-center p-10 sm:p-14 rounded-3xl dark:bg-[#040e1c]/80 bg-white/80 backdrop-blur-xl border dark:border-[rgba(0,180,255,0.18)] border-sky-200/80 text-center shadow-lg relative overflow-hidden">
-            {/* Ambient background glow */}
-            <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full pointer-events-none"
-              style={{
-                background: "radial-gradient(circle, rgba(0, 180, 255, 0.08) 0%, transparent 70%)",
-              }}
-            />
-
-            <div className="relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center dark:bg-cyan-500/10 bg-sky-50 border dark:border-cyan-500/30 border-sky-300 text-cyan-400 mb-4 shadow-[0_0_20px_rgba(0,180,255,0.2)]">
+          <div className="col-span-full flex flex-col items-center justify-center p-10 sm:p-14 rounded-2xl dark:bg-[#261C15] bg-[#EFE6D2] border-2 dark:border-[#3A2B22] border-[#C8B9A3] text-center shadow-[4px_4px_0px_#1F1711] dark:shadow-[4px_4px_0px_#0E0A07]">
+            <div className="w-16 h-16 rounded-xl flex items-center justify-center bg-[#E0672B]/15 border-2 border-[#E0672B]/40 text-[#E0672B] mb-4">
               {searchQuery ? (
-                <CalendarX className="w-8 h-8 text-cyan-400" />
+                <CalendarX className="w-8 h-8" />
               ) : currentFilter === "live" ? (
-                <Radio className="w-8 h-8 text-rose-400 animate-pulse" />
+                <Radio className="w-8 h-8 text-[#B83227] animate-pulse" />
               ) : (
-                <Calendar className="w-8 h-8 text-cyan-400" />
+                <Calendar className="w-8 h-8" />
               )}
             </div>
 
-            <h3 className="relative z-10 text-xl font-bold font-syne dark:text-white text-slate-900 mb-1.5">
+            <h3
+              className="text-xl font-bold dark:text-[#EFE6D2] text-[#1F1711] mb-1.5"
+              style={{ fontFamily: "'Silkscreen', 'IBM Plex Mono', monospace" }}
+            >
               {searchQuery
                 ? "No Classrooms Found"
                 : currentFilter === "live"
@@ -425,7 +412,7 @@ const CallList = ({
                 : "No Previous Calls"}
             </h3>
 
-            <p className="relative z-10 text-sm dark:text-neutral-400 text-slate-500 max-w-md mb-6 leading-relaxed">
+            <p className="text-sm dark:text-[#B9A791] text-[#5C4938] max-w-md mb-6 leading-relaxed">
               {searchQuery
                 ? `No sessions match "${searchQuery}". Check the meeting title, code, or reset your search.`
                 : currentFilter === "live"
@@ -437,10 +424,10 @@ const CallList = ({
                 : "Completed meeting sessions and attendance histories will appear here."}
             </p>
 
-            <div className="relative z-10 flex items-center gap-3 flex-wrap justify-center">
+            <div className="flex items-center gap-3 flex-wrap justify-center">
               <button
                 onClick={() => navigate("/")}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs text-white bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-500 shadow-[0_0_20px_rgba(0,180,255,0.35)] hover:shadow-[0_0_28px_rgba(0,180,255,0.5)] active:scale-95 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-mono font-bold text-xs text-[#EFE6D2] bg-[#E0672B] hover:bg-[#c8561f] border-2 border-[#1F1711] shadow-[2px_2px_0px_#1F1711] active:translate-y-0.5 transition-all cursor-pointer"
               >
                 <Plus size={15} />
                 <span>Go to Dashboard & Schedule</span>
@@ -449,7 +436,7 @@ const CallList = ({
               {searchQuery && (
                 <button
                   onClick={() => (onResetSearch ? onResetSearch() : navigate(0))}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium dark:bg-white/[0.04] bg-slate-100 hover:bg-slate-200 dark:hover:bg-white/10 border dark:border-white/10 border-slate-200 dark:text-neutral-300 text-slate-700 transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-semibold dark:bg-[#1F1711] bg-[#DDD3C4] hover:border-[#E0672B] border-2 dark:border-[#3A2B22] border-[#C8B9A3] dark:text-[#EFE6D2] text-[#1F1711] transition-all cursor-pointer"
                 >
                   <RefreshCw size={13} />
                   <span>Reset Search</span>
@@ -459,7 +446,6 @@ const CallList = ({
           </div>
         )}
 
-        {/* Attendance Modal */}
         {type === "ended" && (
           <AttendanceModal
             isOpen={attendanceModal.isOpen}

@@ -75,14 +75,14 @@ const EndCallButton = () => {
           ? "Click again to confirm ending the classroom session for all participants"
           : "End classroom session for all participants"
       }
-      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-bold border-2 transition-all whitespace-nowrap active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
         confirming
-          ? "bg-rose-600 hover:bg-rose-500 border-rose-400 text-white shadow-[0_0_18px_rgba(244,63,94,0.5)]"
-          : "bg-rose-600/30 hover:bg-rose-600/50 border-rose-500/60 hover:border-rose-400 text-rose-200 shadow-[0_0_14px_rgba(244,63,94,0.3)]"
+          ? "bg-[#B83227] hover:bg-[#99271e] border-[#EFE6D2] text-[#EFE6D2]"
+          : "bg-[#B83227]/25 hover:bg-[#B83227]/40 border-[#B83227] text-[#FF8A7A]"
       }`}
       title={confirming ? "Click again to end session for everyone" : "End classroom session for all participants"}
     >
-      <PhoneOff size={15} className={confirming ? "text-white" : "text-rose-400"} />
+      <PhoneOff size={15} className={confirming ? "text-[#EFE6D2]" : "text-[#FF8A7A]"} />
       <span className="hidden sm:inline">
         {isEnding ? "Ending..." : confirming ? "Confirm End?" : "End for All"}
       </span>

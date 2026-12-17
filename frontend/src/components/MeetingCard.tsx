@@ -72,110 +72,93 @@ const MeetingCard = ({
   return (
     <div
       className={cn(
-        "group relative flex flex-col justify-between rounded-3xl p-5 sm:p-6 transition-all duration-300 ease-out overflow-hidden border",
-        "backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.18)] hover:-translate-y-1.5",
+        "group relative flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-200 overflow-hidden border-2",
+        "hover:-translate-y-1 shadow-[4px_4px_0px_#1F1711] dark:shadow-[4px_4px_0px_#0E0A07]",
         isLive
-          ? "dark:bg-gradient-to-b dark:from-[#130713]/90 dark:to-[#080209]/90 bg-rose-50/70 border-rose-500/40 hover:border-rose-400/70 shadow-[0_0_24px_rgba(244,63,94,0.18)] hover:shadow-[0_0_36px_rgba(244,63,94,0.3)]"
-          : "dark:bg-[#040e1c]/85 bg-white/90 dark:border-[rgba(0,180,255,0.16)] border-sky-200/80 hover:dark:border-[rgba(0,229,255,0.4)] hover:border-sky-400 hover:shadow-[0_12px_40px_rgba(0,180,255,0.18)]"
+          ? "dark:bg-[#2A1715] bg-[#F7E5DF] border-[#B83227]"
+          : "dark:bg-[#261C15] bg-[#EFE6D2] dark:border-[#3A2B22] border-[#C8B9A3] hover:border-[#E0672B]"
       )}
     >
-      {/* Top Ambient Glow Line */}
       <div
         className={cn(
-          "absolute inset-x-0 top-0 h-[2px] pointer-events-none transition-opacity duration-300",
-          isLive
-            ? "bg-gradient-to-r from-transparent via-rose-500 to-transparent"
-            : "bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-70 group-hover:opacity-100"
+          "absolute inset-x-0 top-0 h-[3px] pointer-events-none",
+          isLive ? "bg-[#B83227]" : "bg-[#E0672B]"
         )}
       />
 
-      {/* Top Ambient Glow Orb */}
-      <div
-        className={cn(
-          "absolute -top-16 -right-16 w-36 h-36 rounded-full pointer-events-none blur-2xl transition-opacity duration-300",
-          isLive ? "bg-rose-500/15" : "bg-cyan-500/10 group-hover:bg-cyan-500/20"
-        )}
-      />
-
-      {/* Card Header & Content */}
       <div className="relative z-10 flex flex-col gap-4">
-        {/* Top Header Row: Icon + Status Pill */}
         <div className="flex items-center justify-between gap-3">
           <div
             className={cn(
-              "w-12 h-12 rounded-2xl flex items-center justify-center border transition-transform duration-300 group-hover:scale-105",
+              "w-12 h-12 rounded-xl flex items-center justify-center border transition-transform duration-200 group-hover:scale-105",
               isLive
-                ? "bg-rose-500/15 border-rose-500/35 text-rose-400 shadow-[0_0_15px_rgba(244,63,94,0.25)]"
-                : "dark:bg-cyan-500/10 bg-sky-50 dark:border-cyan-500/25 border-sky-300 dark:text-cyan-300 text-sky-600 shadow-[0_0_14px_rgba(0,180,255,0.15)]"
+                ? "bg-[#B83227]/15 border-[#B83227]/40 text-[#B83227] dark:text-[#FF8A7A]"
+                : "bg-[#E0672B]/15 border-[#E0672B]/40 text-[#E0672B]"
             )}
           >
             {isLive ? (
-              <Radio className="w-5 h-5 text-rose-400 animate-pulse" />
+              <Radio className="w-5 h-5 animate-pulse" />
             ) : buttonIcon1 ? (
-              <img src={buttonIcon1} alt="Icon" width={22} height={22} className="object-contain" />
+              <img src={buttonIcon1} alt="Icon" width={22} height={22} className="object-contain brightness-0 dark:invert" />
             ) : icon ? (
-              <img src={icon} alt="Icon" width={22} height={22} className="object-contain" />
+              <img src={icon} alt="Icon" width={22} height={22} className="object-contain brightness-0 dark:invert" />
             ) : (
-              <Calendar className="w-5 h-5 dark:text-cyan-400 text-sky-600" />
+              <Calendar className="w-5 h-5 text-[#E0672B]" />
             )}
           </div>
 
-          {/* Dynamic Status Badges */}
           {isLive ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-rose-500/15 border border-rose-500/50 text-rose-400 shadow-[0_0_14px_rgba(244,63,94,0.3)] animate-pulse">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-mono font-extrabold uppercase tracking-wider bg-[#B83227]/15 border border-[#B83227]/50 text-[#B83227] dark:text-[#FF8A7A]">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B83227] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#B83227]" />
               </span>
               <span>LIVE NOW</span>
             </span>
           ) : isPreviousMeeting ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-wider dark:bg-white/5 bg-slate-100 border dark:border-white/10 border-slate-200 text-neutral-400">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-mono font-semibold uppercase tracking-wider dark:bg-[#1F1711] bg-[#DDD3C4] border dark:border-[#3A2B22] border-[#C8B9A3] dark:text-[#B9A791] text-[#5C4938]">
               Concluded
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider dark:bg-cyan-500/10 bg-sky-50 border dark:border-cyan-500/30 border-sky-200 dark:text-cyan-300 text-sky-700 shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-[#245C52]/15 border border-[#245C52]/30 text-[#245C52] dark:text-[#6EC6B7]">
+              <span className="h-1.5 w-1.5 rounded-full bg-current" />
               <span>Scheduled</span>
             </span>
           )}
         </div>
 
-        {/* Title, Date, Code */}
         <div>
-          <h2 className="text-lg sm:text-xl font-bold font-syne tracking-tight dark:text-white text-slate-900 line-clamp-1 group-hover:text-cyan-400 dark:group-hover:text-cyan-300 transition-colors">
+          <h2 className="text-lg sm:text-xl font-bold font-mono tracking-tight dark:text-[#EFE6D2] text-[#1F1711] line-clamp-1 group-hover:text-[#E0672B] transition-colors">
             {title}
           </h2>
 
-          <div className="flex items-center gap-1.5 text-xs font-medium dark:text-neutral-400 text-slate-500 mt-2">
-            <Clock className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
+          <div className="flex items-center gap-1.5 text-xs font-mono dark:text-[#B9A791] text-[#5C4938] mt-2">
+            <Clock className="w-3.5 h-3.5 text-[#E0672B] shrink-0" />
             <span className="truncate">{date}</span>
           </div>
 
           {displayCode && (
             <button
               onClick={copyCode}
-              className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-mono dark:bg-white/[0.04] bg-slate-100 border dark:border-white/10 border-slate-200 hover:border-cyan-400 text-neutral-300 dark:text-neutral-300 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-300 transition-colors shadow-sm"
+              className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono dark:bg-[#1F1711] bg-[#DDD3C4] border dark:border-[#3A2B22] border-[#C8B9A3] hover:border-[#E0672B] dark:text-[#EFE6D2] text-[#1F1711] transition-colors cursor-pointer"
               title="Click to copy meeting code"
             >
-              <span className="text-[10px] uppercase font-bold text-neutral-400">CODE:</span>
-              <span className="font-semibold tracking-wider text-cyan-600 dark:text-cyan-300">
+              <span className="text-[10px] uppercase font-bold dark:text-[#8E7A66] text-[#6B5744]">CODE:</span>
+              <span className="font-semibold tracking-wider text-[#E0672B]">
                 {formatMeetingCode(displayCode)}
               </span>
               {isCopiedCode ? (
-                <Check size={12} className="text-emerald-400 shrink-0" />
+                <Check size={12} className="text-[#245C52] dark:text-[#6EC6B7] shrink-0" />
               ) : (
-                <Copy size={12} className="text-neutral-400 shrink-0" />
+                <Copy size={12} className="dark:text-[#8E7A66] text-[#6B5744] shrink-0" />
               )}
             </button>
           )}
         </div>
       </div>
 
-      {/* Divider */}
-      <div className="relative z-10 w-full h-px dark:bg-white/5 bg-slate-200/80 my-4" />
+      <div className="relative z-10 w-full h-px dark:bg-[#3A2B22] bg-[#C8B9A3] my-4" />
 
-      {/* Card Footer: Attendees + Action Buttons */}
       <div className="relative z-10 flex flex-col gap-3">
         {showAttendees && (
           <div className="flex items-center gap-2">
@@ -185,44 +168,38 @@ const MeetingCard = ({
                   key={index}
                   src={img}
                   alt="Attendee"
-                  className="inline-block h-7 w-7 rounded-full border-2 dark:border-[#040e1c] border-white ring-1 ring-cyan-500/30 object-cover hover:translate-y-[-2px] hover:scale-110 transition-transform"
+                  className="inline-block h-7 w-7 rounded-full border-2 dark:border-[#261C15] border-[#EFE6D2] object-cover"
                 />
               ))}
               {avatarImages.length > 4 && (
-                <div className="flex h-7 w-7 items-center justify-center rounded-full dark:bg-[#07162b] bg-slate-200 border-2 dark:border-[#040e1c] border-white text-[10px] font-bold dark:text-cyan-300 text-slate-700">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full dark:bg-[#1F1711] bg-[#DDD3C4] border-2 dark:border-[#261C15] border-[#EFE6D2] text-[10px] font-mono font-bold dark:text-[#EFE6D2] text-[#1F1711]">
                   +{avatarImages.length - 4}
                 </div>
               )}
             </div>
-            <span className="text-[11px] font-medium dark:text-neutral-400 text-slate-500">
+            <span className="text-[11px] font-mono dark:text-[#B9A791] text-[#5C4938]">
               Classroom Attendees
             </span>
           </div>
         )}
 
         <div className="flex items-center gap-2 pt-1 flex-wrap">
-          {/* Primary Action Button */}
           <button
             onClick={handleClick}
             className={cn(
-              "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-white transition-all shadow-md active:scale-95",
-              isLive
-                ? "bg-gradient-to-r from-rose-600 via-rose-500 to-red-600 shadow-[0_0_20px_rgba(244,63,94,0.4)] hover:shadow-[0_0_28px_rgba(244,63,94,0.6)] hover:brightness-110"
-                : "bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-500 shadow-[0_0_16px_rgba(0,180,255,0.3)] hover:shadow-[0_0_24px_rgba(0,180,255,0.5)] hover:brightness-110"
+              "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-mono font-bold text-xs text-[#EFE6D2] transition-all border-2 border-[#1F1711] shadow-[2px_2px_0px_#1F1711] active:translate-y-0.5 cursor-pointer",
+              isLive ? "bg-[#B83227] hover:bg-[#99271e]" : "bg-[#E0672B] hover:bg-[#c8561f]"
             )}
           >
             {isLive ? (
               <>
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
-                </span>
+                <span className="h-2 w-2 rounded-full bg-[#EFE6D2]" />
                 <span>Join Live Class</span>
               </>
             ) : (
               <>
                 {buttonIcon1 ? (
-                  <img src={buttonIcon1} alt="" width={14} height={14} />
+                  <img src={buttonIcon1} alt="" width={14} height={14} className="brightness-0 invert" />
                 ) : (
                   <Play size={13} fill="currentColor" />
                 )}
@@ -231,16 +208,15 @@ const MeetingCard = ({
             )}
           </button>
 
-          {/* Copy Link Button */}
           <button
             onClick={copyLink}
-            className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium dark:bg-white/[0.04] bg-slate-100 hover:bg-slate-200/80 dark:hover:bg-white/10 border dark:border-white/10 border-slate-200/80 dark:text-neutral-300 text-slate-700 transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-xs font-mono font-semibold dark:bg-[#1F1711] bg-[#DDD3C4] hover:border-[#E0672B] border-2 dark:border-[#3A2B22] border-[#C8B9A3] dark:text-[#EFE6D2] text-[#1F1711] transition-all cursor-pointer"
             title="Copy invitation link"
           >
             {isCopiedLink ? (
               <>
-                <Check size={13} className="text-emerald-400" />
-                <span className="text-emerald-400 font-semibold">Copied!</span>
+                <Check size={13} className="text-[#245C52] dark:text-[#6EC6B7]" />
+                <span className="text-[#245C52] dark:text-[#6EC6B7] font-bold">Copied!</span>
               </>
             ) : (
               <>
@@ -250,22 +226,20 @@ const MeetingCard = ({
             )}
           </button>
 
-          {/* Attendance Modal Trigger (Previous Meetings) */}
           {isPreviousMeeting && meetingId && onViewAttendance && (
             <button
               onClick={() => onViewAttendance(meetingId, title)}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium dark:bg-emerald-500/10 bg-emerald-50 border dark:border-emerald-500/30 border-emerald-200 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/20 transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-xs font-mono font-semibold bg-[#245C52]/15 border-2 border-[#245C52]/40 text-[#245C52] dark:text-[#6EC6B7] hover:bg-[#245C52]/25 transition-all cursor-pointer"
             >
               <Users size={13} />
               <span>Attendance</span>
             </button>
           )}
 
-          {/* Delete Button (Recordings) */}
           {showDeleteButton && onDelete && (
             <button
               onClick={onDelete}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium dark:bg-rose-500/10 bg-rose-50 border dark:border-rose-500/30 border-rose-200 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-all ml-auto"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-xs font-mono font-semibold bg-[#B83227]/15 border-2 border-[#B83227]/40 text-[#B83227] dark:text-[#FF8A7A] hover:bg-[#B83227]/25 transition-all ml-auto cursor-pointer"
             >
               <Trash2 size={13} />
               <span>Delete</span>

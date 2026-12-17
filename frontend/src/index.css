@@ -473,8 +473,8 @@ video[srcObject=""] {
   }
 
   .btn-cyber-primary {
-    background: linear-gradient(135deg, #0284c7 0%, #00e5ff 100%);
-    color: #020813;
+    background: linear-gradient(135deg, #E0672B 0%, #E0672B 100%);
+    color: #1F1711;
     font-weight: 600;
     border: 1px solid rgba(0, 229, 255, 0.5);
     box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
@@ -488,7 +488,7 @@ video[srcObject=""] {
 
   .btn-cyber-ghost {
     background: rgba(4, 14, 28, 0.6);
-    color: #00e5ff;
+    color: #E0672B;
     border: 1px solid rgba(0, 180, 255, 0.25);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -539,7 +539,7 @@ video[srcObject=""] {
 
   html:not(.dark) .btn-cyber-ghost {
     background: rgba(240, 248, 255, 0.85);
-    color: #0284c7;
+    color: #E0672B;
     border: 1px solid rgba(2, 132, 199, 0.25);
   }
 
@@ -557,16 +557,16 @@ video[srcObject=""] {
 /* ======== Ocean Dark Cyberpunk Design Tokens & CSS Variables ======== */
 :root {
   /* Core Ocean Dark surfaces */
-  --bg-cyber-base: #020813;
-  --bg-cyber-surface: #040e1c;
+  --bg-cyber-base: #1F1711;
+  --bg-cyber-surface: #261C15;
   --bg-cyber-elevated: #07162b;
   --bg-cyber-muted: #0c1a2e;
 
   /* Ocean Dark Glassmorphism borders & accents */
   --border-cyber-subtle: rgba(0, 180, 255, 0.16);
   --border-cyber-glow: rgba(0, 229, 255, 0.45);
-  --accent-cyan: #00e5ff;
-  --accent-blue: #0284c7;
+  --accent-cyan: #E0672B;
+  --accent-blue: #E0672B;
 
   /* Glass backdrop & legacy compatibility tokens */
   --glass-bg: rgba(4, 14, 28, 0.85);
@@ -575,7 +575,7 @@ video[srcObject=""] {
   --text-primary: #f0f9ff;
   --text-secondary: rgba(240, 249, 255, 0.75);
   --text-muted: rgba(240, 249, 255, 0.5);
-  --accent: #040e1c;
+  --accent: #261C15;
   --accent-hover: #07162b;
 }
 
@@ -878,12 +878,12 @@ textarea,
 }
 
 .hero-clock-dark {
-  background-image: linear-gradient(135deg, #ffffff 0%, #a5f3fc 35%, #00e5ff 70%, #0284c7 100%);
+  background-image: linear-gradient(135deg, #ffffff 0%, #EFE6D2 35%, #E0672B 70%, #E0672B 100%);
   filter: drop-shadow(0 0 35px rgba(0, 229, 255, 0.45));
 }
 
 .hero-clock-light {
-  background-image: linear-gradient(135deg, #0369a1 0%, #0284c7 35%, #0ea5e9 70%, #0369a1 100%);
+  background-image: linear-gradient(135deg, #c8561f 0%, #E0672B 35%, #E0672B 70%, #c8561f 100%);
   filter: drop-shadow(0 4px 15px rgba(2, 132, 199, 0.15));
 }
 
@@ -1070,17 +1070,17 @@ html:not(.dark) .cl-userButtonPopoverActionButton {
 
 html:not(.dark) .cl-userButtonPopoverActionButton:hover {
   background: rgba(14, 165, 233, 0.1) !important;
-  color: #0284c7 !important;
+  color: #E0672B !important;
 }
 
 .cl-userButtonPopoverActionButtonIcon {
-  color: #00e5ff !important;
+  color: #E0672B !important;
   width: 1.1rem !important;
   height: 1.1rem !important;
 }
 
 html:not(.dark) .cl-userButtonPopoverActionButtonIcon {
-  color: #0284c7 !important;
+  color: #E0672B !important;
 }
 
 .cl-userButtonPopoverFooter {
@@ -1102,7 +1102,7 @@ html:not(.dark) .cl-userButtonPopoverFooter {
 }
 
 .cl-modalContent .cl-card {
-  background: #040e1c !important;
+  background: #261C15 !important;
   border: 1px solid rgba(0, 180, 255, 0.25) !important;
   border-radius: 1.25rem !important;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 180, 255, 0.2) !important;

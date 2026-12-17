@@ -131,16 +131,16 @@ const FileViewer = ({
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="text-[11px] text-cyan-400 hover:text-cyan-300 flex items-center gap-1 shrink-0 ml-2"
+            className="text-[11px] text-[#E0672B] hover:text-[#E0672B] flex items-center gap-1 shrink-0 ml-2"
           >
             <Download className="w-3 h-3" />
             <span>Raw</span>
           </a>
         )}
       </div>
-      <div className="flex-1 overflow-auto rounded-xl bg-[#08121f] border border-[rgba(0,180,255,0.14)] p-3 text-xs font-mono no-scrollbar">
+      <div className="flex-1 overflow-auto rounded-xl bg-[#1F1711] border border-[#3A2B22] p-3 text-xs font-mono no-scrollbar">
         {isFileLoading ? (
-          <div className="flex items-center gap-2 text-cyan-300 p-2">
+          <div className="flex items-center gap-2 text-[#E0672B] p-2">
             <Loader2 className="w-4 h-4 animate-spin" />
             <span>Loading file…</span>
           </div>
@@ -149,7 +149,7 @@ const FileViewer = ({
             <img
               src={selectedFileUrl}
               alt={selectedFilePath}
-              className="max-h-60 max-w-full rounded-lg object-contain shadow-md border border-cyan-500/20 bg-black/40"
+              className="max-h-60 max-w-full rounded-lg object-contain shadow-md border border-[#3A2B22] bg-black/40"
             />
             <p className="mt-2 text-[11px] text-neutral-400 font-sans">
               Image preview · {selectedFilePath.split('.').pop()?.toUpperCase()}
@@ -157,7 +157,7 @@ const FileViewer = ({
           </div>
         ) : fileViewMode === 'binary' && selectedFileUrl ? (
           <div className="flex flex-col items-center justify-center py-6 px-4 text-center font-sans">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#E0672B]/15 border border-[#3A2B22] flex items-center justify-center text-[#E0672B] mb-3">
               <FileCode className="w-6 h-6" />
             </div>
             <p className="text-sm font-semibold text-white mb-1">{selectedFilePath.split('/').pop()}</p>
@@ -169,7 +169,7 @@ const FileViewer = ({
               download
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E0672B]/15 hover:bg-[#E0672B]/25 border border-[#E0672B]/40 text-[#E0672B] text-xs font-medium transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download File</span>
@@ -482,7 +482,7 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
         <div key={item.path} style={{ marginLeft: `${level * 14}px` }}>
           <div
             className={`flex items-center gap-1.5 py-1 px-2 hover:bg-white/[0.06] rounded-lg cursor-pointer transition-colors text-xs ${
-              selectedFilePath === item.path ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'text-neutral-300'
+              selectedFilePath === item.path ? 'bg-[#E0672B]/20 text-[#E0672B] border border-[#E0672B]/40' : 'text-neutral-300'
             }`}
             onClick={() =>
               item.type === 'dir'
@@ -500,7 +500,7 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
               <div className="w-3.5 h-3.5 shrink-0" />
             )}
             {item.type === 'dir' ? (
-              <Folder className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+              <Folder className="w-3.5 h-3.5 text-[#E0672B] shrink-0" />
             ) : (
               <File className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
             )}
@@ -521,7 +521,7 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
                 )
               ) : (
                 <div className="flex items-center gap-1 text-[11px] text-neutral-400 ml-5 py-1">
-                  <Loader2 className="w-3 h-3 animate-spin text-cyan-400" />
+                  <Loader2 className="w-3 h-3 animate-spin text-[#E0672B]" />
                   Loading…
                 </div>
               )}
@@ -531,9 +531,9 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
       ));
 
   const repoDetails = repoInfo && (
-    <div className="p-3 mb-2 rounded-xl bg-white/[0.03] border border-[rgba(0,180,255,0.15)] space-y-1">
+    <div className="p-3 mb-2 rounded-xl bg-white/[0.03] border border-[#3A2B22] space-y-1">
       <div className="flex items-center gap-2">
-        <Github className="w-4 h-4 text-cyan-400 shrink-0" />
+        <Github className="w-4 h-4 text-[#E0672B] shrink-0" />
         <h3 className="font-semibold text-xs text-white truncate">{repoInfo.full_name}</h3>
       </div>
       {repoInfo.description && (
@@ -546,7 +546,7 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
     <div className="flex-1 flex flex-col min-h-0">
       {repoDetails}
       <h4 className="font-medium text-xs text-neutral-300 mb-1.5 px-1">Files</h4>
-      <div className="overflow-y-auto rounded-xl border border-[rgba(0,180,255,0.14)] bg-[#051120]/70 max-h-56 p-2 no-scrollbar">
+      <div className="overflow-y-auto rounded-xl border border-[#3A2B22] bg-[#261C15]/70 max-h-56 p-2 no-scrollbar">
         {fileTree.length > 0 ? (
           renderFileTree(fileTree)
         ) : (
@@ -571,19 +571,19 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
       <div className="flex flex-col h-full w-full min-h-0 bg-transparent overflow-hidden">
         {/* If host, allow importing or switching repo */}
         {isHost && (
-          <div className="p-3 border-b border-[rgba(0,180,255,0.12)] bg-[#020b16]/60">
+          <div className="p-3 border-b border-[#3A2B22] bg-[#1F1711]/60">
             <div className="flex gap-2 items-center">
               <Input
                 value={repoUrl}
                 onChange={(e) => setRepoUrl(e.target.value)}
                 placeholder="https://github.com/owner/repo"
-                className="flex-1 h-9 text-xs rounded-xl bg-[#061527]/90 border-[rgba(0,180,255,0.2)] text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-cyan-400"
+                className="flex-1 h-9 text-xs rounded-xl bg-[#1F1711]/90 border-[#3A2B22] text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-[#E0672B]"
                 onKeyDown={(e) => e.key === 'Enter' && handleImportRepo()}
               />
               <Button
                 onClick={handleImportRepo}
                 disabled={!repoUrl.trim() || isLoading}
-                className="h-9 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white disabled:opacity-40 shadow-[0_0_12px_rgba(0,180,255,0.25)] text-xs flex-shrink-0"
+                className="h-9 px-3 rounded-xl bg-[#E0672B] hover:bg-[#c8561f] text-white disabled:opacity-40 shadow-[0_0_12px_#3A2B22] text-xs flex-shrink-0"
               >
                 {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Github className="h-4 w-4" />}
               </Button>
@@ -594,8 +594,8 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
         <div className="flex-1 overflow-y-auto p-3 flex flex-col min-h-0 no-scrollbar">
           {filePanel ?? (
             <div className="flex flex-col items-center justify-center h-full text-center py-12 text-neutral-400">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-3">
-                <Github className="w-6 h-6 text-cyan-400" />
+              <div className="w-12 h-12 rounded-2xl bg-[#E0672B]/15 border border-[#3A2B22] flex items-center justify-center mb-3">
+                <Github className="w-6 h-6 text-[#E0672B]" />
               </div>
               <p className="text-sm font-medium text-white mb-1">
                 {isHost ? "Import a GitHub Repository" : "No Repository Active"}

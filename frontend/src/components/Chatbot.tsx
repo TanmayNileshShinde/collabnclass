@@ -234,14 +234,14 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
   const embeddedContent = (
     <div className="flex flex-col h-full w-full min-h-0 bg-transparent">
       {/* AI Header Sub-bar */}
-      <div className="px-3.5 py-2.5 border-b border-[rgba(0,180,255,0.12)] bg-[#020b16]/70 flex items-center justify-between">
+      <div className="px-3.5 py-2.5 border-b border-[#3A2B22] bg-[#1F1711]/70 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="w-6 h-6 rounded-lg bg-[#E0672B]/15 border border-[#E0672B]/40 flex items-center justify-center">
+            <Sparkles className="w-3.5 h-3.5 text-[#E0672B]" />
           </div>
           <div>
             <p className="text-xs font-semibold text-white">AI Study Assistant</p>
-            <p className="text-[10px] text-cyan-300/80">
+            <p className="text-[10px] text-[#B9A791]">
               Interactive session co-pilot
             </p>
           </div>
@@ -251,7 +251,7 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
           onClick={handleClearHistory}
           title="Reset conversation"
           type="button"
-          className="p-1 rounded-md text-neutral-400 hover:text-cyan-300 hover:bg-white/[0.06] transition-colors"
+          className="p-1 rounded-md text-neutral-400 hover:text-[#E0672B] hover:bg-white/[0.06] transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
@@ -267,24 +267,24 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
             }`}
           >
             {!message.isUser && (
-              <div className="w-7 h-7 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Bot className="w-4 h-4 text-cyan-400" />
+              <div className="w-7 h-7 rounded-xl bg-[#E0672B]/15 border border-[#3A2B22] flex items-center justify-center flex-shrink-0 mt-0.5">
+                <Bot className="w-4 h-4 text-[#E0672B]" />
               </div>
             )}
             <div
               className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                 message.isUser
-                  ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-tr-none shadow-[0_2px_10px_rgba(0,180,255,0.2)]"
+                  ? "bg-[#E0672B] text-white rounded-tr-none shadow-[0_2px_10px_#3A2B22]"
                   : message.isError
                   ? "bg-red-950/50 text-red-100 rounded-tl-none border border-red-500/30 shadow-sm"
-                  : "bg-[#0c1a2e]/95 text-neutral-100 rounded-tl-none border border-[rgba(0,180,255,0.16)] shadow-sm"
+                  : "bg-[#261C15]/95 text-neutral-100 rounded-tl-none border border-[#3A2B22] shadow-sm"
               }`}
             >
               <MarkdownContent content={message.text} isUser={message.isUser} />
               {!message.isUser && (message.model || message.retryPrompt) && (
                 <div className="mt-2 pt-1.5 border-t border-white/[0.06] flex items-center justify-between gap-2 text-[10px] font-mono text-neutral-400">
                   {message.model && (
-                    <span className={message.usedFallback ? "text-amber-300/90" : "text-cyan-300/70"}>
+                    <span className={message.usedFallback ? "text-amber-300/90" : "text-[#E0672B]/70"}>
                       {message.usedFallback ? `fallback · ${message.model}` : message.model}
                     </span>
                   )}
@@ -293,7 +293,7 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
                       type="button"
                       disabled={isLoading}
                       onClick={() => sendMessage(message.retryPrompt)}
-                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-cyan-300 hover:bg-white/[0.08] disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[#E0672B] hover:bg-white/[0.08] disabled:opacity-40"
                     >
                       <RotateCcw className="w-2.5 h-2.5" />
                       <span>Retry</span>
@@ -307,11 +307,11 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
 
         {isLoading && (
           <div className="flex gap-2.5 justify-start items-center text-xs text-neutral-400">
-            <div className="w-7 h-7 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0">
-              <Loader2 className="w-3.5 h-3.5 text-cyan-400 animate-spin" />
+            <div className="w-7 h-7 rounded-xl bg-[#E0672B]/15 border border-[#3A2B22] flex items-center justify-center flex-shrink-0">
+              <Loader2 className="w-3.5 h-3.5 text-[#E0672B] animate-spin" />
             </div>
-            <div className="px-3 py-2 rounded-2xl bg-[#0c1a2e]/90 border border-[rgba(0,180,255,0.14)] text-cyan-300 text-xs flex items-center gap-2">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+            <div className="px-3 py-2 rounded-2xl bg-[#261C15]/90 border border-[#3A2B22] text-[#E0672B] text-xs flex items-center gap-2">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E0672B] animate-ping" />
               <span>Thinking...</span>
             </div>
           </div>
@@ -321,9 +321,9 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
       </div>
 
       {/* Quick Action Prompt Chips Bar */}
-      <div className="px-3 pt-2 pb-1.5 border-t border-[rgba(0,180,255,0.08)] bg-[#020b16]/90 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-1 text-[10px] font-semibold text-cyan-400 uppercase tracking-wider flex-shrink-0 mr-0.5 select-none">
-          <Sparkles className="w-3 h-3 text-cyan-400" />
+      <div className="px-3 pt-2 pb-1.5 border-t border-[#3A2B22] bg-[#1F1711]/90 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1 text-[10px] font-semibold text-[#E0672B] uppercase tracking-wider flex-shrink-0 mr-0.5 select-none">
+          <Sparkles className="w-3 h-3 text-[#E0672B]" />
           <span>Quick:</span>
         </div>
         {QUICK_PROMPTS.map((item) => (
@@ -332,7 +332,7 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
             onClick={() => sendMessage(item.prompt)}
             disabled={isLoading}
             type="button"
-            className="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-[#07162b]/90 hover:bg-cyan-500/15 border border-[rgba(0,180,255,0.18)] hover:border-cyan-400/50 text-cyan-200 hover:text-white transition-all duration-150 disabled:opacity-40 active:scale-95 shadow-sm"
+            className="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-[#261C15]/90 hover:bg-[#E0672B]/15 border border-[#3A2B22] hover:border-[#E0672B] text-[#EFE6D2] hover:text-white transition-all duration-150 disabled:opacity-40 active:scale-95 shadow-sm"
           >
             <span>{item.icon}</span>
             <span>{item.label}</span>
@@ -341,7 +341,7 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
       </div>
 
       {/* Input Bar */}
-      <div className="p-3 border-t border-[rgba(0,180,255,0.12)] bg-[#020b16]/95">
+      <div className="p-3 border-t border-[#3A2B22] bg-[#1F1711]/95">
         <div className="flex gap-2 items-center">
           <Input
             ref={inputRef}
@@ -350,13 +350,13 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
             onKeyDown={handleKeyPress}
             placeholder="Ask AI anything about this lecture..."
             disabled={isLoading}
-            className="flex-1 h-9 text-xs rounded-xl bg-[#061527]/90 border-[rgba(0,180,255,0.2)] text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-cyan-400"
+            className="flex-1 h-9 text-xs rounded-xl bg-[#1F1711]/90 border-[#3A2B22] text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-[#E0672B]"
           />
           <Button
             onClick={() => sendMessage()}
             disabled={isLoading || !input.trim()}
             size="icon"
-            className="h-9 w-9 p-0 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white disabled:opacity-40 shadow-[0_0_12px_rgba(0,180,255,0.25)] flex-shrink-0"
+            className="h-9 w-9 p-0 rounded-xl bg-[#E0672B] hover:bg-[#c8561f] text-white disabled:opacity-40 shadow-[0_0_12px_#3A2B22] flex-shrink-0"
           >
             {isLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -380,12 +380,12 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
         isMinimized ? "w-80 h-12" : "w-[352px] h-[460px]"
       }`}
     >
-      <div className="rounded-2xl border border-[rgba(0,180,255,0.25)] bg-[#020813]/95 backdrop-blur-xl shadow-2xl flex flex-col h-full overflow-hidden">
+      <div className="rounded-2xl border border-[#3A2B22] bg-[#1F1711]/95 backdrop-blur-xl shadow-2xl flex flex-col h-full overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[rgba(0,180,255,0.15)] bg-[#040e1c]/80">
+        <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[#3A2B22] bg-[#261C15]/80">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center">
-              <Bot className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="w-6 h-6 rounded-lg bg-[#E0672B]/15 border border-[#E0672B]/40 flex items-center justify-center">
+              <Bot className="w-3.5 h-3.5 text-[#E0672B]" />
             </div>
             <span className="text-xs font-semibold text-white">AI Study Assistant</span>
           </div>
@@ -395,7 +395,7 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
               size="sm"
               onClick={handleClearHistory}
               title="Reset conversation"
-              className="h-6 w-6 p-0 text-white/60 hover:text-cyan-300 hover:bg-white/[0.06]"
+              className="h-6 w-6 p-0 text-white/60 hover:text-[#E0672B] hover:bg-white/[0.06]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </Button>
@@ -422,15 +422,15 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
                   }`}
                 >
                   {!message.isUser && (
-                    <div className="w-6 h-6 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Bot className="w-3.5 h-3.5 text-cyan-400" />
+                    <div className="w-6 h-6 rounded-lg bg-[#E0672B]/15 border border-[#3A2B22] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Bot className="w-3.5 h-3.5 text-[#E0672B]" />
                     </div>
                   )}
                   <div
                     className={`max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${
                       message.isUser
-                        ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-tr-none shadow-[0_2px_10px_rgba(0,180,255,0.2)]"
-                        : "bg-[#0c1a2e]/95 text-neutral-100 rounded-tl-none border border-[rgba(0,180,255,0.16)]"
+                        ? "bg-[#E0672B] text-white rounded-tr-none shadow-[0_2px_10px_#3A2B22]"
+                        : "bg-[#261C15]/95 text-neutral-100 rounded-tl-none border border-[#3A2B22]"
                     }`}
                   >
                     <MarkdownContent
@@ -443,11 +443,11 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
 
               {isLoading && (
                 <div className="flex gap-2 justify-start items-center text-xs text-neutral-400">
-                  <div className="w-6 h-6 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0">
-                    <Loader2 className="w-3 h-3 text-cyan-400 animate-spin" />
+                  <div className="w-6 h-6 rounded-lg bg-[#E0672B]/15 border border-[#3A2B22] flex items-center justify-center flex-shrink-0">
+                    <Loader2 className="w-3 h-3 text-[#E0672B] animate-spin" />
                   </div>
-                  <div className="px-2.5 py-1.5 rounded-xl bg-[#0c1a2e]/90 border border-[rgba(0,180,255,0.14)] text-cyan-300 text-[11px] flex items-center gap-1.5">
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+                  <div className="px-2.5 py-1.5 rounded-xl bg-[#261C15]/90 border border-[#3A2B22] text-[#E0672B] text-[11px] flex items-center gap-1.5">
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E0672B] animate-ping" />
                     <span>Thinking...</span>
                   </div>
                 </div>
@@ -457,14 +457,14 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
             </div>
 
             {/* Quick Action Prompt Chips Bar */}
-            <div className="px-3 pt-2 pb-1.5 border-t border-[rgba(0,180,255,0.08)] bg-[#020b16]/90 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="px-3 pt-2 pb-1.5 border-t border-[#3A2B22] bg-[#1F1711]/90 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {QUICK_PROMPTS.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => sendMessage(item.prompt)}
                   disabled={isLoading}
                   type="button"
-                  className="flex-shrink-0 flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#07162b]/90 hover:bg-cyan-500/15 border border-[rgba(0,180,255,0.18)] hover:border-cyan-400/50 text-cyan-200 hover:text-white transition-all duration-150 disabled:opacity-40"
+                  className="flex-shrink-0 flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#261C15]/90 hover:bg-[#E0672B]/15 border border-[#3A2B22] hover:border-[#E0672B] text-[#EFE6D2] hover:text-white transition-all duration-150 disabled:opacity-40"
                 >
                   <span>{item.icon}</span>
                   <span>{item.label}</span>
@@ -473,7 +473,7 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
             </div>
 
             {/* Input Bar */}
-            <div className="p-2.5 border-t border-[rgba(0,180,255,0.15)] bg-[#040e1c]/90">
+            <div className="p-2.5 border-t border-[#3A2B22] bg-[#261C15]/90">
               <div className="flex gap-2">
                 <Input
                   ref={inputRef}
@@ -482,13 +482,13 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
                   onKeyDown={handleKeyPress}
                   placeholder="Ask AI anything..."
                   disabled={isLoading}
-                  className="flex-1 h-8 text-xs rounded-xl bg-[#061527]/90 border-[rgba(0,180,255,0.2)] text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-cyan-400"
+                  className="flex-1 h-8 text-xs rounded-xl bg-[#1F1711]/90 border-[#3A2B22] text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-[#E0672B]"
                 />
                 <Button
                   onClick={() => sendMessage()}
                   disabled={isLoading || !input.trim()}
                   size="icon"
-                  className="h-8 w-8 p-0 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white disabled:opacity-40 shadow-sm flex-shrink-0"
+                  className="h-8 w-8 p-0 rounded-xl bg-[#E0672B] hover:bg-[#c8561f] text-white disabled:opacity-40 shadow-sm flex-shrink-0"
                 >
                   {isLoading ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />

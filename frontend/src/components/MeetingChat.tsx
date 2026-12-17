@@ -127,8 +127,8 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
       >
         {messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center py-12 text-neutral-400">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-3">
-              <MessageSquare className="w-6 h-6 text-cyan-400" />
+            <div className="w-12 h-12 rounded-2xl bg-[#E0672B]/15 border border-[#3A2B22] flex items-center justify-center mb-3">
+              <MessageSquare className="w-6 h-6 text-[#E0672B]" />
             </div>
             <p className="text-sm font-medium text-white mb-1">
               No messages yet
@@ -161,7 +161,7 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
                     className="w-7 h-7 rounded-full flex-shrink-0 object-cover mt-0.5 border border-white/10"
                   />
                 ) : (
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center text-white text-[11px] font-bold flex-shrink-0 mt-0.5 shadow-sm">
+                  <div className="w-7 h-7 rounded-full bg-[#E0672B] flex items-center justify-center text-white text-[11px] font-bold flex-shrink-0 mt-0.5 shadow-sm">
                     {displayName.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -180,8 +180,8 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
                   <div
                     className={`px-3 py-2 rounded-2xl text-xs leading-relaxed break-words ${
                       isCurrentUser
-                        ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-tr-none shadow-[0_2px_10px_rgba(0,180,255,0.2)]"
-                        : "bg-[#0b192c]/90 text-neutral-100 rounded-tl-none border border-[rgba(0,180,255,0.14)] shadow-sm"
+                        ? "bg-[#E0672B] text-white rounded-tr-none shadow-[0_2px_10px_#3A2B22]"
+                        : "bg-[#261C15]/90 text-neutral-100 rounded-tl-none border border-[#3A2B22] shadow-sm"
                     }`}
                   >
                     {message.text}
@@ -198,7 +198,7 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
       </div>
 
       {/* Message Input */}
-      <div className="p-3 border-t border-[rgba(0,180,255,0.12)] bg-[#020b16]/70">
+      <div className="p-3 border-t border-[#3A2B22] bg-[#1F1711]/70">
         {inputMessage.length > 1500 && (
           <div className="mb-1.5 flex justify-end px-1 font-mono text-[10px] text-neutral-400">
             <span className={inputMessage.length >= 1950 ? "text-amber-400" : undefined}>
@@ -214,13 +214,13 @@ const MeetingChat = ({ onClose, embedded = false }: MeetingChatProps) => {
             disabled={isSending}
             placeholder="Type a message..."
             maxLength={2000}
-            className="flex-1 h-9 text-xs rounded-xl bg-[#061527]/90 border-[rgba(0,180,255,0.2)] text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-cyan-400"
+            className="flex-1 h-9 text-xs rounded-xl bg-[#1F1711]/90 border-[#3A2B22] text-white placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-[#E0672B]"
           />
           <Button
             onClick={handleSendMessage}
             disabled={!inputMessage.trim() || isSending}
             aria-label="Send message"
-            className="h-9 w-9 p-0 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white disabled:opacity-40 shadow-[0_0_12px_rgba(0,180,255,0.25)] flex-shrink-0"
+            className="h-9 w-9 p-0 rounded-xl bg-[#E0672B] hover:bg-[#c8561f] text-white disabled:opacity-40 shadow-[0_0_12px_#3A2B22] flex-shrink-0"
             size="icon"
           >
             {isSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}

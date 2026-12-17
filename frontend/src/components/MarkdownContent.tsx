@@ -95,9 +95,9 @@ const CodeBlock = ({
   };
 
   return (
-    <div className="my-2.5 rounded-xl overflow-hidden border border-[rgba(0,180,255,0.2)] bg-[#030914] shadow-lg">
+    <div className="my-2.5 rounded-xl overflow-hidden border border-[#3A2B22] bg-[#1F1711] shadow-lg">
       {/* Code Header Bar */}
-      <div className="px-3 py-1.5 bg-[#051121] border-b border-[rgba(0,180,255,0.12)] flex items-center justify-between">
+      <div className="px-3 py-1.5 bg-[#261C15] border-b border-[#3A2B22] flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-red-500/70" />
@@ -105,8 +105,8 @@ const CodeBlock = ({
             <span className="w-2 h-2 rounded-full bg-emerald-500/70" />
           </div>
           <div className="h-3 w-[1px] bg-white/10 mx-0.5" />
-          <span className="flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider text-cyan-300">
-            <Terminal className="w-3 h-3 text-cyan-400" />
+          <span className="flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider text-[#E0672B]">
+            <Terminal className="w-3 h-3 text-[#E0672B]" />
             {displayLang}
           </span>
         </div>
@@ -115,7 +115,7 @@ const CodeBlock = ({
           onClick={handleCopy}
           type="button"
           aria-label="Copy code snippet"
-          className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/[0.04] hover:bg-cyan-500/20 text-neutral-300 hover:text-cyan-200 border border-white/[0.08] hover:border-cyan-500/40 transition-all duration-150 active:scale-95"
+          className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/[0.04] hover:bg-[#E0672B]/20 text-neutral-300 hover:text-[#EFE6D2] border border-white/[0.08] hover:border-[#E0672B]/50 transition-all duration-150 active:scale-95"
         >
           {copied ? (
             <>
@@ -139,7 +139,7 @@ const CodeBlock = ({
             className="shiki-wrapper [&>pre]:!bg-transparent [&>pre]:!m-0 [&>pre]:!p-0 [&>pre]:overflow-x-auto"
           />
         ) : (
-          <pre className="text-cyan-100/90 whitespace-pre font-mono">
+          <pre className="text-[#EFE6D2] whitespace-pre font-mono">
             {code}
           </pre>
         )}
@@ -180,7 +180,7 @@ const renderInline = (text: string): React.ReactNode[] => {
       elements.push(
         <code
           key={key}
-          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-[#040e1b] border border-cyan-500/25 text-cyan-300 font-mono text-[11px] font-medium"
+          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-[#261C15] border border-[#E0672B]/35 text-[#E0672B] font-mono text-[11px] font-medium"
         >
           {raw.slice(1, -1)}
         </code>
@@ -206,7 +206,7 @@ const renderInline = (text: string): React.ReactNode[] => {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition-colors"
+              className="text-[#E0672B] hover:text-[#E0672B] underline underline-offset-2 transition-colors"
             >
               {linkMatch[1]}
             </a>
@@ -302,9 +302,9 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
             renderedLines.push(
               <h3
                 key={`h3-${i}`}
-                className="text-xs font-bold text-cyan-300 mt-2 mb-1 flex items-center gap-1.5"
+                className="text-xs font-bold text-[#E0672B] mt-2 mb-1 flex items-center gap-1.5"
               >
-                <Code2 className="w-3.5 h-3.5 text-cyan-400 inline" />
+                <Code2 className="w-3.5 h-3.5 text-[#E0672B] inline" />
                 {renderInline(trimmed.slice(4))}
               </h3>
             );
@@ -332,7 +332,7 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
             renderedLines.push(
               <blockquote
                 key={`quote-${i}`}
-                className="my-1.5 pl-2.5 py-1 border-l-2 border-cyan-400/60 bg-cyan-950/30 rounded-r-md text-cyan-200/90 italic text-[11px]"
+                className="my-1.5 pl-2.5 py-1 border-l-2 border-[#E0672B] bg-[#E0672B]/15 rounded-r-md text-[#EFE6D2] italic text-[11px]"
               >
                 {renderInline(trimmed.slice(2))}
               </blockquote>
@@ -345,7 +345,7 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
                 key={`li-${i}`}
                 className="flex items-start gap-1.5 pl-1 my-0.5"
               >
-                <span className="text-cyan-400 select-none mt-0.5">•</span>
+                <span className="text-[#E0672B] select-none mt-0.5">•</span>
                 <span className="flex-1 text-neutral-200">
                   {renderInline(trimmed.slice(2))}
                 </span>
@@ -361,7 +361,7 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
                   key={`num-${i}`}
                   className="flex items-start gap-1.5 pl-1 my-0.5"
                 >
-                  <span className="font-mono text-[10px] font-bold text-cyan-400 select-none mt-0.5">
+                  <span className="font-mono text-[10px] font-bold text-[#E0672B] select-none mt-0.5">
                     {numMatch[1]}.
                   </span>
                   <span className="flex-1 text-neutral-200">

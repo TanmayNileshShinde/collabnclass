@@ -74,7 +74,6 @@ const CustomParticipantsList = ({
       : participants;
   }, [localParticipant, participants]);
 
-    // sort participants
   const sortedParticipants = useMemo(() => {
     const hostId =
       call?.state.createdBy?.id || call?.state.custom?.creatorId;
@@ -108,13 +107,12 @@ const CustomParticipantsList = ({
   const totalRaisedCount = raisedHands.size;
 
   const content = (
-    <div className="flex flex-col h-full w-full min-h-0 bg-transparent text-white select-none">
-      {/* Standalone Header */}
+    <div className="flex flex-col h-full w-full min-h-0 bg-transparent text-[#EFE6D2] select-none">
       {!embedded && (
-        <div className="flex items-center justify-between p-4 border-b border-[rgba(0,180,255,0.15)] bg-[#040e1c]">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
+        <div className="flex items-center justify-between p-4 border-b-2 border-[#3A2B22] bg-[#261C15]">
+          <h2 className="text-base font-mono font-bold text-[#EFE6D2] flex items-center gap-2">
             <span>Participants</span>
-            <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+            <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-[#E0672B]/20 text-[#E0672B] border border-[#E0672B]/40">
               {allParticipants.length}
             </span>
           </h2>
@@ -123,7 +121,7 @@ const CustomParticipantsList = ({
               variant="ghost"
               size="sm"
               onClick={onClose}
-              className="text-neutral-400 hover:text-white hover:bg-white/10 rounded-xl"
+              className="text-[#B9A791] hover:text-[#EFE6D2] hover:bg-[#3A2B22] rounded-lg"
             >
               <X size={18} />
             </Button>
@@ -131,40 +129,37 @@ const CustomParticipantsList = ({
         </div>
       )}
 
-      {/* Host Action Toolbar (Visible when local user is Host/Instructor) */}
       {isHost && (
-        <div className="p-3 bg-[#030d1a] border-b border-[rgba(0,180,255,0.15)] space-y-2">
+        <div className="p-3 bg-[#261C15] border-b-2 border-[#3A2B22] space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+            <span className="text-[11px] font-mono font-bold text-[#F1C453] uppercase tracking-wider flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5" />
               Classroom Host Controls
             </span>
             {totalRaisedCount > 0 && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-500/25 text-amber-300 border border-amber-400/40 animate-pulse">
+              <span className="text-[10px] px-2 py-0.5 rounded-md font-mono font-bold bg-[#D99B26]/20 text-[#F1C453] border border-[#D99B26]/40">
                 {totalRaisedCount} {totalRaisedCount === 1 ? "Hand" : "Hands"} Raised
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-2 pt-1">
-            {/* Mute All Button */}
             <button
               onClick={() => muteAll()}
-              className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 hover:text-rose-200 transition-all shadow-sm"
+              className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-mono font-bold bg-[#B83227]/20 hover:bg-[#B83227]/30 border border-[#B83227]/40 text-[#FF8A7A] transition-all cursor-pointer"
               title="Mute microphones for all participants"
             >
-              <VolumeX className="w-3.5 h-3.5 text-rose-400" />
+              <VolumeX className="w-3.5 h-3.5" />
               <span>Mute All</span>
             </button>
 
-            {/* Lower All Hands Button (appears if hands are raised) */}
             {totalRaisedCount > 0 && (
               <button
                 onClick={() => lowerAllHands()}
-                className="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 hover:text-amber-200 transition-all shadow-sm"
+                className="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-mono font-bold bg-[#D99B26]/20 hover:bg-[#D99B26]/30 border border-[#D99B26]/40 text-[#F1C453] transition-all cursor-pointer"
                 title="Lower all student hands"
               >
-                <Hand className="w-3.5 h-3.5 text-amber-400" />
+                <Hand className="w-3.5 h-3.5" />
                 <span>Lower Hands ({totalRaisedCount})</span>
               </button>
             )}
@@ -172,29 +167,27 @@ const CustomParticipantsList = ({
         </div>
       )}
 
-      {/* Embedded Search Filter & Meta Header */}
-      <div className="p-3 border-b border-[rgba(0,180,255,0.12)] bg-[#020b16]/60 space-y-2">
-        <div className="flex items-center justify-between text-xs text-neutral-400 px-1">
+      <div className="p-3 border-b border-[#3A2B22] bg-[#1F1711] space-y-2">
+        <div className="flex items-center justify-between text-xs font-mono text-[#B9A791] px-1">
           <span className="font-medium">Class Roster</span>
-          <span className="font-semibold text-cyan-400">
+          <span className="font-bold text-[#E0672B]">
             {allParticipants.length} connected
           </span>
         </div>
         <div className="relative">
-          <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-neutral-400" />
+          <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8E7A66]" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search student or teacher..."
-            className="pl-9 h-8 text-xs bg-[#061527]/80 border-[rgba(0,180,255,0.18)] text-white placeholder:text-neutral-500 rounded-xl focus-visible:ring-1 focus-visible:ring-cyan-400"
+            className="pl-9 h-8 text-xs font-mono bg-[#261C15] border-[#3A2B22] text-[#EFE6D2] placeholder:text-[#8E7A66] rounded-lg"
           />
         </div>
       </div>
 
-      {/* Participants List */}
       <div className="flex-1 overflow-y-auto p-3 space-y-2 no-scrollbar">
         {filteredParticipants.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-48 text-center text-neutral-400 text-xs">
+          <div className="flex flex-col items-center justify-center h-48 text-center text-[#B9A791] text-xs font-mono">
             <p>No participants match "{searchQuery}"</p>
           </div>
         ) : (
@@ -220,14 +213,12 @@ const CustomParticipantsList = ({
                 className={cn(
                   "group relative flex items-center justify-between p-2.5 rounded-xl transition-all border",
                   hasHandRaised
-                    ? "bg-amber-500/10 border-amber-400/40 shadow-[0_0_15px_rgba(245,158,11,0.15)]"
-                    : "bg-white/[0.03] hover:bg-white/[0.06] border-white/[0.05] hover:border-[rgba(0,180,255,0.25)]"
+                    ? "bg-[#D99B26]/15 border-[#D99B26]/50"
+                    : "bg-[#261C15] hover:bg-[#2F231B] border-[#3A2B22]"
                 )}
               >
-                {/* Left: Avatar + Details */}
                 <div className="flex items-center space-x-3 min-w-0 flex-1">
-                  {/* Avatar */}
-                  <div className="relative w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 via-cyan-600 to-indigo-600 flex items-center justify-center text-white text-xs font-semibold overflow-hidden shadow-inner flex-shrink-0">
+                  <div className="relative w-9 h-9 rounded-lg bg-[#E0672B] flex items-center justify-center text-[#EFE6D2] text-xs font-mono font-bold overflow-hidden flex-shrink-0">
                     {participantImage ? (
                       <img
                         src={participantImage}
@@ -238,39 +229,36 @@ const CustomParticipantsList = ({
                       <span>{getInitials(displayName)}</span>
                     )}
 
-                    {/* Online indicator dot */}
-                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#040e1c]" />
+                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#6EC6B7] ring-2 ring-[#1F1711]" />
                   </div>
 
-                  {/* Name & Badges */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <p className="text-sm font-medium text-white truncate max-w-[130px]">
+                      <p className="text-sm font-mono font-semibold text-[#EFE6D2] truncate max-w-[130px]">
                         {displayName}
                       </p>
 
                       {isLocal && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-blue-500/20 text-blue-300 border border-blue-500/30 flex-shrink-0">
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#245C52] text-[#EFE6D2] flex-shrink-0">
                           You
                         </span>
                       )}
 
                       {isCallHost && (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex-shrink-0">
+                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#D99B26] text-[#1F1711] flex-shrink-0">
                           <ShieldCheck className="w-2.5 h-2.5" />
                           Host
                         </span>
                       )}
                     </div>
 
-                    {/* Subtitle: Hand raised indicator or User ID */}
                     {hasHandRaised ? (
-                      <p className="text-[11px] font-semibold text-amber-300 flex items-center gap-1 mt-0.5">
-                        <span className="animate-hand-bounce inline-block">✋</span>
+                      <p className="text-[11px] font-mono font-semibold text-[#F1C453] flex items-center gap-1 mt-0.5">
+                        <span>✋</span>
                         <span>Question queued</span>
                       </p>
                     ) : (
-                      <p className="text-[11px] text-neutral-400 truncate mt-0.5">
+                      <p className="text-[11px] font-mono text-[#8E7A66] truncate mt-0.5">
                         {participant.userId
                           ? `@${participant.userId.slice(0, 14)}`
                           : "Attendee"}
@@ -279,26 +267,20 @@ const CustomParticipantsList = ({
                   </div>
                 </div>
 
-                {/* Right: Actions & Status */}
                 <div className="flex items-center gap-1.5 ml-2 flex-shrink-0">
-                  {/* Pin Indicator */}
                   {isPinned && (
-                    <span
-                      title="Pinned on screen"
-                      className="p-1 text-cyan-400"
-                    >
-                      <Pin className="w-3.5 h-3.5 fill-cyan-400" />
+                    <span title="Pinned on screen" className="p-1 text-[#E0672B]">
+                      <Pin className="w-3.5 h-3.5 fill-current" />
                     </span>
                   )}
 
-                  {/* Audio Status */}
                   <span
                     title={isMuted ? "Muted" : "Microphone Active"}
                     className={cn(
                       "p-1.5 rounded-lg flex items-center justify-center transition-colors",
                       isMuted
-                        ? "text-rose-400 bg-rose-500/10"
-                        : "text-emerald-400 bg-emerald-500/10"
+                        ? "text-[#FF8A7A] bg-[#B83227]/20"
+                        : "text-[#6EC6B7] bg-[#245C52]/25"
                     )}
                   >
                     {isMuted ? (
@@ -308,11 +290,10 @@ const CustomParticipantsList = ({
                     )}
                   </span>
 
-                  {/* Hand Raised Action Button (Allows Host or Self to Lower) */}
                   {hasHandRaised && (isHost || isLocal) && (
                     <button
                       onClick={() => lowerHand(participant.userId)}
-                      className="px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 flex items-center gap-1 transition-all"
+                      className="px-2 py-1 rounded-lg text-[10px] font-mono font-bold bg-[#D99B26]/20 hover:bg-[#D99B26]/30 text-[#F1C453] border border-[#D99B26]/40 flex items-center gap-1 cursor-pointer"
                       title="Lower this hand"
                     >
                       <span>Lower</span>
@@ -320,13 +301,12 @@ const CustomParticipantsList = ({
                     </button>
                   )}
 
-                  {/* Host Individual Mute Button (Only visible to Host on unmuted peers) */}
                   {isHost && !isLocal && !isMuted && (
                     <button
                       type="button"
                       aria-label={`Mute ${displayName}`}
                       onClick={() => muteParticipant(participant.userId)}
-                      className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 p-1.5 rounded-lg text-rose-300 hover:text-white bg-rose-500/20 hover:bg-rose-500/40 border border-rose-500/30 transition-all"
+                      className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 p-1.5 rounded-lg text-[#FF8A7A] bg-[#B83227]/20 hover:bg-[#B83227]/40 border border-[#B83227]/40 transition-all cursor-pointer"
                       title="Mute this participant"
                     >
                       <VolumeX className="w-3.5 h-3.5" />
@@ -346,7 +326,7 @@ const CustomParticipantsList = ({
   }
 
   return (
-    <div className="fixed right-10 flex flex-col h-[calc(100vh-86px)] w-[350px] bg-[#040e1c] border-l border-[rgba(0,180,255,0.18)] shadow-2xl transition-colors">
+    <div className="fixed right-10 flex flex-col h-[calc(100vh-86px)] w-[350px] bg-[#1F1711] border-l-2 border-[#3A2B22] shadow-2xl">
       {content}
     </div>
   );

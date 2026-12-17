@@ -24,11 +24,11 @@ const createInitialValues = () => ({
   meetingCode: "",
 });
 
-// Ocean Cyberpunk input/textarea classes
-const oceanInput =
-  "dark:border dark:border-[rgba(0,180,255,0.2)] border border-slate-300 dark:bg-[rgba(2,8,19,0.7)] bg-white dark:text-[rgba(240,249,255,0.95)] text-slate-900 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-0 transition-all duration-300 rounded-xl backdrop-blur-md";
+const studioInput =
+  "dark:border-2 dark:border-[#3A2B22] border-2 border-[#C8B9A3] dark:bg-[#1F1711] bg-[#DDD3C4] dark:text-[#EFE6D2] text-[#1F1711] placeholder:text-[#8E7A66] focus-visible:ring-2 focus-visible:ring-[#E0672B]/40 focus-visible:border-[#E0672B] transition-all duration-200 rounded-lg font-mono text-sm";
 
-const oceanLabel = "text-sm font-semibold tracking-wide dark:text-cyan-200 text-slate-700 transition-colors duration-300";
+const studioLabel =
+  "text-xs font-mono font-bold uppercase tracking-wider dark:text-[#B9A791] text-[#5C4938]";
 
 interface MeetingTypeListProps {
   onJoinClick?: () => void;
@@ -63,7 +63,6 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         return;
       }
 
-      // link check (preserve query params such as ?personal=true)
       const urlMatch = trimmed.match(/\/meeting\/([a-zA-Z0-9_-]+(?:\?[^\s#]*)?)/);
       if (urlMatch && urlMatch[1]) {
         navigate(`/meeting/${urlMatch[1]}`);
@@ -71,7 +70,6 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         return;
       }
 
-      // uuid check
       const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
       if (uuidRegex.test(trimmed)) {
         navigate(`/meeting/${trimmed}`);
@@ -79,7 +77,6 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         return;
       }
 
-      // code check
       const normalizedCode = trimmed.replace(/[^A-Z0-9]/gi, "").toUpperCase();
       if (normalizedCode.length !== 8) {
         toast({
@@ -193,7 +190,6 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         description="Launch an instant live classroom with HD video, screen sharing & AI"
         badge="Instant Live"
         accent="cyan"
-        className="dark:bg-gradient-to-br dark:from-[#02182b] dark:via-[#042442] dark:to-[#011425] bg-gradient-to-br from-white via-cyan-50/50 to-sky-50/80 shadow-sm dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)]"
         handleClick={() => setMeetingState("isInstantMeeting")}
       />
       <HomeCard
@@ -202,7 +198,6 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         description="Connect to an existing classroom via 8-digit code or meeting URL"
         badge="Quick Code"
         accent="blue"
-        className="dark:bg-gradient-to-br dark:from-[#03152e] dark:via-[#062047] dark:to-[#021024] bg-gradient-to-br from-white via-sky-50/50 to-blue-50/80 shadow-sm dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)]"
         handleClick={() => setMeetingState("isJoiningMeeting")}
       />
       <HomeCard
@@ -211,7 +206,6 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         description="Plan lectures, configure agendas, and sync class calendars"
         badge="Calendar"
         accent="amber"
-        className="dark:bg-gradient-to-br dark:from-[#1c1503] dark:via-[#2d2106] dark:to-[#120d01] bg-gradient-to-br from-white via-amber-50/50 to-orange-50/80 shadow-sm dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)]"
         handleClick={() => setMeetingState("isScheduleMeeting")}
       />
       <HomeCard
@@ -220,7 +214,6 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         description="Access past recordings, attendance analytics, and lecture notes"
         badge="Vault"
         accent="purple"
-        className="dark:bg-gradient-to-br dark:from-[#160829] dark:via-[#240e3f] dark:to-[#0e041a] bg-gradient-to-br from-white via-purple-50/50 to-indigo-50/80 shadow-sm dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)]"
         handleClick={() => navigate("/recordings")}
       />
 
@@ -233,35 +226,35 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
           isLoading={isSubmitting}
           handleClick={createMeeting}
         >
-          <div className="flex flex-col gap-3">
-            <label className={oceanLabel}>Lecture Heading</label>
+          <div className="flex flex-col gap-2">
+            <label className={studioLabel}>Lecture Heading</label>
             <Input
-              className={oceanInput}
+              className={studioInput}
               placeholder="e.g. CS101: Distributed Systems & Consensus"
               value={values.heading}
               onChange={(e) => setValues({ ...values, heading: e.target.value })}
             />
           </div>
-          <div className="flex flex-col gap-3">
-            <label className={oceanLabel}>Subheading / Module</label>
+          <div className="flex flex-col gap-2">
+            <label className={studioLabel}>Subheading / Module</label>
             <Input
-              className={oceanInput}
+              className={studioInput}
               placeholder="e.g. Week 4: Raft Consensus Algorithm"
               value={values.subheading}
               onChange={(e) => setValues({ ...values, subheading: e.target.value })}
             />
           </div>
-          <div className="flex flex-col gap-3">
-            <label className={oceanLabel}>Lesson Agenda / Description</label>
+          <div className="flex flex-col gap-2">
+            <label className={studioLabel}>Lesson Agenda / Description</label>
             <Textarea
-              className={oceanInput}
+              className={studioInput}
               placeholder="Outline topics covered, prerequisites, or required readings..."
               value={values.description}
               onChange={(e) => setValues({ ...values, description: e.target.value })}
             />
           </div>
-          <div className="flex w-full flex-col gap-3">
-            <label className={oceanLabel}>Schedule Date & Time</label>
+          <div className="flex w-full flex-col gap-2">
+            <label className={studioLabel}>Schedule Date & Time</label>
             <ReactDatePicker
               selected={values.dateTime}
               onChange={(date) => setValues({ ...values, dateTime: date! })}
@@ -270,7 +263,7 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
               timeIntervals={15}
               timeCaption="time"
               dateFormat="MMMM d, yyyy h:mm aa"
-              className="w-full rounded-xl border border-[rgba(0,180,255,0.2)] bg-[rgba(2,8,19,0.7)] text-[rgba(240,249,255,0.95)] placeholder:text-[rgba(100,180,220,0.4)] p-3 focus:outline-none focus:ring-2 focus:ring-[rgba(0,229,255,0.4)] transition-all duration-200 backdrop-blur-md"
+              className="w-full rounded-lg border-2 dark:border-[#3A2B22] border-[#C8B9A3] dark:bg-[#1F1711] bg-[#DDD3C4] dark:text-[#EFE6D2] text-[#1F1711] p-3 font-mono text-sm focus:outline-none focus:border-[#E0672B] transition-all duration-200"
             />
           </div>
         </MeetingModal>
@@ -290,20 +283,11 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         >
           <div className="flex flex-col gap-4">
             {meetingCode && (
-              <div className="flex flex-col gap-3">
-                <label className="text-sm font-semibold text-cyan-200">Classroom Code</label>
+              <div className="flex flex-col gap-2">
+                <label className={studioLabel}>Classroom Code</label>
                 <div className="flex items-center gap-3">
-                  <div
-                    className="flex-1 px-4 py-4 rounded-xl"
-                    style={{
-                      background: "rgba(2,8,19,0.85)",
-                      border: "1px solid rgba(0,229,255,0.3)",
-                      boxShadow: "0 0 25px rgba(0,229,255,0.15), inset 0 1px 0 rgba(0,229,255,0.1)",
-                    }}
-                  >
-                    <p
-                      className="text-2xl font-mono font-extrabold tracking-widest text-center uppercase text-cyan-300 drop-shadow-[0_0_12px_rgba(0,229,255,0.6)]"
-                    >
+                  <div className="flex-1 px-4 py-4 rounded-xl dark:bg-[#1F1711] bg-[#DDD3C4] border-2 border-[#E0672B]">
+                    <p className="text-2xl font-mono font-extrabold tracking-widest text-center uppercase text-[#E0672B]">
                       {meetingCode.length === 8
                         ? `${meetingCode.slice(0, 4)}-${meetingCode.slice(4)}`
                         : meetingCode}
@@ -317,19 +301,17 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
                       const ok = await copyToClipboard(meetingCode);
                       toast({ title: ok ? "Classroom Code Copied" : "Failed to copy code" });
                     }}
-                    className="border-cyan-500/30 bg-cyber-elevated hover:bg-cyber-muted hover:border-cyan-400 text-cyan-300 transition-all duration-200"
+                    className="border-2 dark:border-[#3A2B22] border-[#C8B9A3] dark:bg-[#1F1711] bg-[#DDD3C4] hover:border-[#E0672B] text-[#E0672B] cursor-pointer"
                   >
-                    <img src="/icons/copy.svg" alt="copy" width={16} height={16} />
+                    <img src="/icons/copy.svg" alt="copy" width={16} height={16} className="brightness-0 dark:invert" />
                   </Button>
                 </div>
               </div>
             )}
-            <div className="flex flex-col gap-3">
-              <label className="text-sm font-semibold text-cyan-200">Direct Meeting URL</label>
-              <div
-                className="flex-1 px-4 py-3 rounded-xl bg-cyber-surface border border-cyan-500/20"
-              >
-                <p className="text-xs font-mono truncate text-cyan-100/80">
+            <div className="flex flex-col gap-2">
+              <label className={studioLabel}>Direct Meeting URL</label>
+              <div className="flex-1 px-4 py-3 rounded-lg dark:bg-[#1F1711] bg-[#DDD3C4] border dark:border-[#3A2B22] border-[#C8B9A3]">
+                <p className="text-xs font-mono truncate dark:text-[#EFE6D2] text-[#1F1711]">
                   {meetingLink}
                 </p>
               </div>
@@ -358,8 +340,8 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         }}
       >
         <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-3">
-            <label className={oceanLabel}>Enter 8-Digit Classroom Code</label>
+          <div className="flex flex-col gap-2">
+            <label className={studioLabel}>Enter 8-Digit Classroom Code</label>
             <Input
               placeholder="ABCD-1234"
               value={values.meetingCode}
@@ -369,21 +351,21 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
                 setValues({ ...values, meetingCode: formatted });
               }}
               maxLength={9}
-              className={`${oceanInput} text-center text-2xl font-mono font-bold tracking-widest uppercase text-cyan-300`}
+              className={`${studioInput} text-center text-2xl font-mono font-bold tracking-widest uppercase text-[#E0672B]`}
             />
           </div>
           <div className="relative flex items-center gap-3">
-            <div className="flex-1 border-t border-[rgba(0,180,255,0.15)]"></div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">OR PASTE LINK</span>
-            <div className="flex-1 border-t border-[rgba(0,180,255,0.15)]"></div>
+            <div className="flex-1 border-t dark:border-[#3A2B22] border-[#C8B9A3]"></div>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider dark:text-[#8E7A66] text-[#6B5744]">OR PASTE LINK</span>
+            <div className="flex-1 border-t dark:border-[#3A2B22] border-[#C8B9A3]"></div>
           </div>
-          <div className="flex flex-col gap-3">
-            <label className={oceanLabel}>Classroom Link or UUID</label>
+          <div className="flex flex-col gap-2">
+            <label className={studioLabel}>Classroom Link or UUID</label>
             <Input
               placeholder="https://collabclass.app/meeting/uuid or UUID"
               value={values.link}
               onChange={(e) => setValues({ ...values, link: e.target.value })}
-              className={oceanInput}
+              className={studioInput}
             />
           </div>
         </div>
@@ -399,28 +381,28 @@ const MeetingTypeList: React.FC<MeetingTypeListProps> = () => {
         handleClick={createMeeting}
       >
         <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-3">
-            <label className={oceanLabel}>Classroom Heading</label>
+          <div className="flex flex-col gap-2">
+            <label className={studioLabel}>Classroom Heading</label>
             <Input
-              className={oceanInput}
+              className={studioInput}
               placeholder="e.g. Quick Office Hours / Discussion"
               value={values.heading}
               onChange={(e) => setValues({ ...values, heading: e.target.value })}
             />
           </div>
-          <div className="flex flex-col gap-3">
-            <label className={oceanLabel}>Subject / Topic (Optional)</label>
+          <div className="flex flex-col gap-2">
+            <label className={studioLabel}>Subject / Topic (Optional)</label>
             <Input
-              className={oceanInput}
+              className={studioInput}
               placeholder="e.g. React 18 Concurrency & Hooks review"
               value={values.subheading}
               onChange={(e) => setValues({ ...values, subheading: e.target.value })}
             />
           </div>
-          <div className="flex flex-col gap-3">
-            <label className={oceanLabel}>Session Notes</label>
+          <div className="flex flex-col gap-2">
+            <label className={studioLabel}>Session Notes</label>
             <Textarea
-              className={oceanInput}
+              className={studioInput}
               placeholder="Add key goals or announcements for participants..."
               value={values.description}
               onChange={(e) => setValues({ ...values, description: e.target.value })}

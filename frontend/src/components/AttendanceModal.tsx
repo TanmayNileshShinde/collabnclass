@@ -134,13 +134,13 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
 
         .am-overlay [role="dialog"] {
           font-family: 'DM Sans', sans-serif;
-          background: linear-gradient(145deg, #050d1a, #071525, #040e1c) !important;
-          border: 1px solid rgba(0, 140, 255, 0.14) !important;
+          background: #261C15 !important;
+          border: 1px solid #3A2B22 !important;
           border-radius: 20px !important;
           box-shadow: 0 0 0 1px rgba(0,160,255,0.04),
                       0 24px 80px rgba(0,0,0,0.75),
                       0 0 60px rgba(0,80,200,0.08) !important;
-          color: #deeeff;
+          color: #EFE6D2;
           max-width: 820px !important;
           max-height: 82vh !important;
           overflow: hidden !important;
@@ -151,7 +151,7 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
           position: absolute;
           top: 0; left: 0; right: 0;
           height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(0,180,255,0.55), rgba(0,220,255,0.7), rgba(0,180,255,0.55), transparent);
+          background: linear-gradient(90deg, transparent, #E0672B, #E0672B, #E0672B, transparent);
           pointer-events: none;
           z-index: 10;
         }
@@ -167,7 +167,7 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
         /* Header */
         .am-header {
           padding: 28px 32px 20px;
-          border-bottom: 1px solid rgba(0,130,255,0.1);
+          border-bottom: 1px solid #3A2B22;
           flex-shrink: 0;
           position: relative;
         }
@@ -181,11 +181,11 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
           font-weight: 500;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: rgba(80,175,255,0.6);
+          color: #E0672B;
         }
         .am-eyebrow-line {
           width: 20px; height: 1px;
-          background: rgba(0,160,255,0.4);
+          background: #E0672B;
         }
 
         .am-title {
@@ -194,7 +194,7 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
           font-weight: 800;
           letter-spacing: -0.03em;
           margin: 0 0 2px;
-          background: linear-gradient(135deg, #e8f6ff 0%, #8ecfff 50%, #3a8ee8 100%);
+          background: linear-gradient(135deg, #EFE6D2 0%, #E0672B 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -206,7 +206,7 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
 
         .am-meeting-name {
           font-size: 0.82rem;
-          color: rgba(100,165,230,0.55);
+          color: #B9A791;
           font-style: italic;
           font-weight: 300;
           margin: 0;
@@ -217,7 +217,7 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
           display: flex;
           gap: 10px;
           padding: 16px 32px;
-          border-bottom: 1px solid rgba(0,120,255,0.07);
+          border-bottom: 1px solid #3A2B22;
           flex-shrink: 0;
           flex-wrap: wrap;
           align-items: center;
@@ -229,14 +229,14 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
           gap: 7px;
           padding: 6px 14px;
           border-radius: 10px;
-          background: rgba(0,50,110,0.15);
-          border: 1px solid rgba(0,130,255,0.12);
+          background: #1F1711;
+          border: 1px solid #3A2B22;
           font-size: 0.8rem;
           font-weight: 500;
-          color: rgba(120,190,255,0.8);
+          color: #EFE6D2;
         }
         .am-stat svg { opacity: 0.7; }
-        .am-stat-val { font-weight: 700; color: #a8d8ff; }
+        .am-stat-val { font-weight: 700; color: #E0672B; }
 
         .am-stat--active {
           background: rgba(0,160,120,0.08);
@@ -256,15 +256,15 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
           font-size: 0.78rem;
           font-weight: 500;
           cursor: pointer;
-          background: rgba(0,40,100,0.2);
-          color: rgba(100,180,255,0.8);
-          border: 1px solid rgba(0,130,255,0.18);
+          background: #1F1711;
+          color: #EFE6D2;
+          border: 1px solid #3A2B22;
           transition: all 0.22s ease;
         }
         .am-refresh-btn:hover {
           background: rgba(0,70,160,0.25);
           border-color: rgba(0,170,255,0.35);
-          color: #a8dcff;
+          color: #EFE6D2;
         }
         .am-refresh-btn svg {
           transition: transform 0.5s ease;
@@ -292,7 +292,7 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
         /* Table */
         .am-table-wrap {
           border-radius: 14px;
-          border: 1px solid rgba(0,120,255,0.1);
+          border: 1px solid #3A2B22;
           overflow: hidden;
         }
 
@@ -302,7 +302,7 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
         }
 
         .am-thead {
-          background: rgba(0,30,70,0.5);
+          background: #1F1711;
         }
         .am-thead th {
           padding: 12px 16px;
@@ -311,13 +311,13 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
           font-weight: 600;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: rgba(80,160,230,0.6);
-          border-bottom: 1px solid rgba(0,120,255,0.1);
+          color: #B9A791;
+          border-bottom: 1px solid #3A2B22;
         }
         .am-thead th:first-child { padding-left: 20px; }
 
         .am-row {
-          border-bottom: 1px solid rgba(0,100,200,0.07);
+          border-bottom: 1px solid #3A2B22;
           transition: background 0.2s ease;
         }
         .am-row:last-child { border-bottom: none; }
@@ -398,7 +398,7 @@ const AttendanceModal = ({ isOpen, onClose, meetingId, meetingTitle }: Attendanc
           width: 48px; height: 48px;
           border-radius: 14px;
           background: rgba(0,60,130,0.12);
-          border: 1px solid rgba(0,120,255,0.1);
+          border: 1px solid #3A2B22;
           display: flex; align-items: center; justify-content: center;
           color: rgba(0,140,255,0.4);
         }

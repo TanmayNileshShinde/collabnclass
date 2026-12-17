@@ -11,9 +11,6 @@ import { MicOff, Pin, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useClassroom } from "@/contexts/ClassroomContext";
 
-/**
- * Extracts up to two capitalized initials from a display name.
- */
 export const getParticipantInitials = (name?: string): string => {
   const trimmed = name?.trim();
   if (!trimmed) return "U";
@@ -24,9 +21,6 @@ export const getParticipantInitials = (name?: string): string => {
   return trimmed.slice(0, 2).toUpperCase() || "U";
 };
 
-/**
- * Connection quality signal indicator bars.
- */
 export const ConnectionQualityBars = ({
   quality,
 }: {
@@ -40,41 +34,35 @@ export const ConnectionQualityBars = ({
 
   return (
     <div
-      className="flex items-end gap-0.5 h-3 px-1.5 py-0.5 rounded-md bg-black/60 backdrop-blur-sm border border-white/10"
+      className="flex items-end gap-0.5 h-3 px-1.5 py-0.5 rounded-md bg-[#1F1711]/85 border border-[#3A2B22]"
       title={`Connection: ${quality ?? "Good"}`}
     >
       <span
         className={cn(
           "w-0.5 h-1 rounded-full",
-          isPoor ? "bg-amber-400" : "bg-emerald-400"
+          isPoor ? "bg-[#D99B26]" : "bg-[#6EC6B7]"
         )}
       />
       <span
         className={cn(
           "w-0.5 h-2 rounded-full",
           isPoor
-            ? "bg-white/20"
+            ? "bg-[#EFE6D2]/20"
             : isGood || isExcellent
-            ? "bg-emerald-400"
-            : "bg-white/20"
+            ? "bg-[#6EC6B7]"
+            : "bg-[#EFE6D2]/20"
         )}
       />
       <span
         className={cn(
           "w-0.5 h-3 rounded-full",
-          isExcellent ? "bg-emerald-400" : "bg-white/20"
+          isExcellent ? "bg-[#6EC6B7]" : "bg-[#EFE6D2]/20"
         )}
       />
     </div>
   );
 };
 
-/**
- * CustomVideoPlaceholder
- * Displayed inside ParticipantView when a video stream is disabled, paused, or loading.
- * Strictly renders the stylized cyberpunk avatar and status badges, allowing Stream SDK's
- * native HTML5 video element to manage camera video playback unimpeded without duplicate DOM competition.
- */
 export const CustomVideoPlaceholder: React.FC<VideoPlaceholderProps> = ({
   participant,
   style,
@@ -91,43 +79,28 @@ export const CustomVideoPlaceholder: React.FC<VideoPlaceholderProps> = ({
     <div
       style={style}
       className={cn(
-        "absolute inset-0 flex flex-col items-center justify-center select-none overflow-hidden bg-gradient-to-br from-[#020914] via-[#041324] to-[#020710]",
+        "absolute inset-0 flex flex-col items-center justify-center select-none overflow-hidden bg-[#1F1711]",
         className
       )}
     >
-      {/* Atmospheric Ambient Glow */}
       <div
-        className={cn(
-          "absolute inset-0 transition-opacity duration-300 pointer-events-none",
-          isSpeaking
-            ? "opacity-60 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-cyan-500/25 via-blue-600/10 to-transparent"
-            : isHandRaised
-            ? "opacity-50 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-amber-500/25 via-orange-600/10 to-transparent"
-            : "opacity-20 bg-[radial-gradient(circle_at_center,_rgba(0,180,255,0.15)_0%,_transparent_70%)]"
-        )}
-      />
-
-      {/* Cyber Frame Grid Pattern */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.03]"
+        className="absolute inset-0 pointer-events-none opacity-20"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(0,200,255,0.8) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,200,255,0.8) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
+          backgroundImage: "radial-gradient(rgba(239, 230, 210, 0.25) 1px, transparent 1px)",
+          backgroundSize: "16px 16px",
         }}
       />
 
-      {/* Avatar Container with Active Speaker Ring or Hand Raised Ring */}
       <div className="relative z-10 flex flex-col items-center px-4">
         <div
           className={cn(
-            "relative flex items-center justify-center rounded-3xl transition-all duration-300",
+            "relative flex items-center justify-center rounded-2xl transition-all duration-200",
             "w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32",
             isSpeaking
-              ? "ring-4 ring-cyan-400 ring-offset-4 ring-offset-[#030a16] shadow-[0_0_35px_rgba(0,220,255,0.7)] scale-105"
+              ? "ring-4 ring-[#E0672B] ring-offset-4 ring-offset-[#1F1711] scale-105"
               : isHandRaised
-              ? "ring-4 ring-amber-400 ring-offset-4 ring-offset-[#030a16] shadow-[0_0_30px_rgba(245,158,11,0.6)]"
-              : "ring-2 ring-cyan-500/25 shadow-2xl"
+              ? "ring-4 ring-[#D99B26] ring-offset-4 ring-offset-[#1F1711]"
+              : "ring-2 ring-[#3A2B22]"
           )}
         >
           {participant.image && !imageError ? (
@@ -135,32 +108,25 @@ export const CustomVideoPlaceholder: React.FC<VideoPlaceholderProps> = ({
               src={participant.image}
               alt={displayName}
               onError={() => setImageError(true)}
-              className="w-full h-full rounded-3xl object-cover"
+              className="w-full h-full rounded-2xl object-cover"
             />
           ) : (
-            <div className="w-full h-full rounded-3xl bg-gradient-to-tr from-blue-700 via-sky-600 to-cyan-500 flex items-center justify-center text-white text-2xl sm:text-3xl md:text-4xl font-bold tracking-wider font-syne shadow-inner">
+            <div className="w-full h-full rounded-2xl bg-[#E0672B] flex items-center justify-center text-[#EFE6D2] text-2xl sm:text-3xl md:text-4xl font-bold tracking-wider font-mono">
               {initials}
             </div>
           )}
 
-          {/* Active audio ripple halo */}
-          {isSpeaking && (
-            <span className="absolute inset-0 rounded-3xl border-2 border-cyan-400 animate-ping opacity-25 pointer-events-none" />
-          )}
-
-          {/* Hand raised badge on avatar */}
           {isHandRaised && (
-            <span className="absolute -top-2 -right-2 z-20 w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center text-base shadow-[0_0_15px_rgba(245,158,11,0.85)] border-2 border-[#030a16] animate-bounce">
+            <span className="absolute -top-2 -right-2 z-20 w-8 h-8 rounded-full bg-[#D99B26] text-[#1F1711] flex items-center justify-center text-base border-2 border-[#1F1711] animate-bounce">
               ✋
             </span>
           )}
         </div>
 
-        {/* Hand Raised badge on avatar placeholder */}
         {isHandRaised && (
-          <div className="flex items-center gap-1 mt-3 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 shadow-[0_0_12px_rgba(245,158,11,0.3)]">
+          <div className="flex items-center gap-1 mt-3 px-3 py-1 rounded-lg bg-[#D99B26]/20 border border-[#D99B26]/50">
             <span className="text-xs">✋</span>
-            <span className="text-[11px] font-bold text-amber-300 tracking-wide">
+            <span className="text-[11px] font-mono font-bold text-[#F1C453] tracking-wide">
               Hand Raised
             </span>
           </div>
@@ -170,10 +136,6 @@ export const CustomVideoPlaceholder: React.FC<VideoPlaceholderProps> = ({
   );
 };
 
-/**
- * CustomParticipantViewUI
- * Overlaid on every participant's video tile inside ParticipantView.
- */
 export const CustomParticipantViewUI = () => {
   const { participant } = useParticipantViewContext();
   const call = useCall();
@@ -191,7 +153,6 @@ export const CustomParticipantViewUI = () => {
     call?.state.custom?.creatorId === participant.userId;
   const isPinned = Boolean(participant.pin);
 
-  // track status
   const isMuted = isLocal
     ? Boolean(isLocalMicMuted)
     : !participant.publishedTracks.includes(SfuModels.TrackType.AUDIO) &&
@@ -199,73 +160,68 @@ export const CustomParticipantViewUI = () => {
   const displayName = participant.name || participant.userId || "Participant";
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl transition-all duration-200">
-      {/* 1. Tile Border & Glow: Active Speaker or Hand Raised */}
+    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl transition-all duration-200">
       <div
         className={cn(
-          "absolute inset-0 rounded-2xl pointer-events-none transition-all duration-200 z-20",
+          "absolute inset-0 rounded-xl pointer-events-none transition-all duration-200 z-20",
           isSpeaking
-            ? "ring-2 sm:ring-4 ring-cyan-400 ring-offset-1 ring-offset-[#020813] shadow-[inset_0_0_24px_rgba(0,220,255,0.35),0_0_24px_rgba(0,220,255,0.45)]"
+            ? "ring-2 sm:ring-4 ring-[#E0672B] ring-offset-1 ring-offset-[#1F1711]"
             : isHandRaised
-            ? "ring-2 sm:ring-4 ring-amber-400 ring-offset-1 ring-offset-[#020813] shadow-[inset_0_0_20px_rgba(245,158,11,0.3),0_0_20px_rgba(245,158,11,0.4)]"
-            : "ring-1 ring-white/10"
+            ? "ring-2 sm:ring-4 ring-[#D99B26] ring-offset-1 ring-offset-[#1F1711]"
+            : "ring-1 ring-[#3A2B22]"
         )}
       />
 
-      {/* 2. Top-Left: Audio & Speaking Status Badges */}
       <div className="absolute top-2.5 left-2.5 z-30 flex items-center gap-1.5 pointer-events-auto">
         {isSpeaking ? (
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-950/90 backdrop-blur-md border border-cyan-400/50 text-cyan-300 text-xs font-semibold shadow-[0_0_15px_rgba(0,220,255,0.4)]">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#E0672B] text-[#EFE6D2] text-xs font-mono font-bold">
             <div className="flex items-end gap-0.5 h-3 w-4">
-              <span className="w-0.5 h-1.5 bg-cyan-300 rounded-full animate-pulse" />
-              <span className="w-0.5 h-3 bg-cyan-300 rounded-full animate-pulse" />
-              <span className="w-0.5 h-2 bg-cyan-300 rounded-full animate-pulse" />
+              <span className="w-0.5 h-1.5 bg-[#EFE6D2] rounded-full animate-pulse" />
+              <span className="w-0.5 h-3 bg-[#EFE6D2] rounded-full animate-pulse" />
+              <span className="w-0.5 h-2 bg-[#EFE6D2] rounded-full animate-pulse" />
             </div>
             <span className="text-[11px] tracking-wide">Speaking</span>
           </div>
         ) : isMuted ? (
-          <div className="flex items-center gap-1 px-2 py-1 rounded-xl bg-red-950/85 backdrop-blur-md border border-rose-500/40 text-rose-300 text-[11px] font-medium shadow-md">
-            <MicOff className="w-3 h-3 text-rose-400" />
+          <div className="flex items-center gap-1 px-2 py-1 rounded-lg bg-[#B83227]/90 border border-[#B83227] text-[#EFE6D2] text-[11px] font-mono font-semibold">
+            <MicOff className="w-3 h-3" />
             <span className="hidden sm:inline">Muted</span>
           </div>
         ) : null}
 
-        {/* ✋ Hand Raised Badge on Tile */}
         {isHandRaised && (
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-950/90 backdrop-blur-md border border-amber-400/70 text-amber-300 text-xs font-semibold shadow-[0_0_16px_rgba(245,158,11,0.5)] animate-bounce">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#D99B26] text-[#1F1711] text-xs font-mono font-bold animate-bounce">
             <span className="text-sm leading-none">✋</span>
-            <span className="text-[11px] tracking-wide font-bold">Hand Raised</span>
+            <span className="text-[11px] tracking-wide">Hand Raised</span>
           </div>
         )}
       </div>
 
-      {/* 3. Top-Right: Connection & Pinned Badges */}
       <div className="absolute top-2.5 right-2.5 z-30 flex items-center gap-1.5 pointer-events-auto">
         {isPinned && (
-          <div className="flex items-center gap-1 px-2 py-1 rounded-xl bg-cyan-500/20 backdrop-blur-md border border-cyan-400/50 text-cyan-300 text-[10px] font-medium shadow-sm">
-            <Pin className="w-3 h-3 fill-cyan-400 text-cyan-400" />
+          <div className="flex items-center gap-1 px-2 py-1 rounded-lg bg-[#E0672B] text-[#EFE6D2] text-[10px] font-mono font-bold">
+            <Pin className="w-3 h-3 fill-current" />
             <span>Pinned</span>
           </div>
         )}
         <ConnectionQualityBars quality={participant.connectionQuality} />
       </div>
 
-      {/* 4. Bottom-Left: Name & Role Badges Pill (Clean Single Badge, No Duplicate Text) */}
-      <div className="absolute bottom-2.5 left-2.5 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#040e1c]/90 backdrop-blur-md border border-[rgba(0,180,255,0.25)] shadow-xl max-w-[calc(100%-20px)] pointer-events-auto">
-        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
-        <span className="text-xs font-semibold text-white truncate max-w-[120px] sm:max-w-[180px]">
+      <div className="absolute bottom-2.5 left-2.5 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1F1711]/90 border border-[#3A2B22] max-w-[calc(100%-20px)] pointer-events-auto">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#E0672B] shrink-0" />
+        <span className="text-xs font-mono font-semibold text-[#EFE6D2] truncate max-w-[120px] sm:max-w-[180px]">
           {displayName}
         </span>
 
         {isLocal && (
-          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-500/25 text-blue-300 border border-blue-500/40 shrink-0">
+          <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#245C52] text-[#EFE6D2] shrink-0">
             You
           </span>
         )}
 
         {isHost && (
-          <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 border border-amber-500/40 shrink-0">
-            <ShieldCheck className="w-2.5 h-2.5 text-amber-400" />
+          <span className="inline-flex items-center gap-0.5 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#D99B26] text-[#1F1711] shrink-0">
+            <ShieldCheck className="w-2.5 h-2.5" />
             Host
           </span>
         )}

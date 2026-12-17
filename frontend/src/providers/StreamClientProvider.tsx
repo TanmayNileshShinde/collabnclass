@@ -111,8 +111,8 @@ const StreamVideoProvider = ({ children }: { children: ReactNode }) => {
 
   if (!API_KEY) {
     return (
-      <div className="flex min-h-screen w-full items-center justify-center p-6 dark:bg-[#020813] bg-slate-50">
-        <div className="max-w-md w-full p-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 text-center flex flex-col items-center gap-3">
+      <div className="flex min-h-screen w-full items-center justify-center p-6 dark:bg-[#1F1711] bg-[#DDD3C4]">
+        <div className="max-w-md w-full p-6 rounded-2xl border-2 border-[#D99B26] dark:bg-[#261C15] bg-[#EFE6D2] text-center flex flex-col items-center gap-3 shadow-[4px_4px_0px_#1F1711]">
           <div className="p-3 rounded-full bg-amber-500/20 text-amber-500 font-bold text-xl">⚠️</div>
           <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100">Stream API Key Missing</h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">

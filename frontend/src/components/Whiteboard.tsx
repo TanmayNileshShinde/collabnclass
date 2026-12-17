@@ -475,11 +475,11 @@ const Whiteboard = ({ onClose }: WhiteboardProps) => {
   }, [excalidrawAPI, storageKey, call, user, toast]);
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#020813] text-white">
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#1F1711] text-white">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-[#040e1c] border-b border-cyan-500/20 shadow-md">
+      <div className="flex items-center justify-between px-4 py-3 bg-[#261C15] border-b border-[#3A2B22] shadow-md">
         <div className="flex items-center gap-3">
-          <div className="size-8 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+          <div className="size-8 rounded-xl bg-[#E0672B]/15 border border-[#E0672B]/40 flex items-center justify-center text-[#E0672B]">
             <Sparkles className="size-4 animate-pulse" />
           </div>
           <div>
@@ -490,7 +490,7 @@ const Whiteboard = ({ onClose }: WhiteboardProps) => {
               {/* Real-time Collaboration Status Pill */}
               {call ? (
                 <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-semibold">
-                  <span className={`size-1.5 rounded-full inline-block ${isLiveSyncActive ? "bg-cyan-400 animate-ping" : "bg-emerald-400"}`} />
+                  <span className={`size-1.5 rounded-full inline-block ${isLiveSyncActive ? "bg-[#E0672B] animate-ping" : "bg-emerald-400"}`} />
                   <span>{isLiveSyncActive ? "Syncing..." : "Real-Time Sync Active"}</span>
                 </div>
               ) : (
@@ -500,7 +500,7 @@ const Whiteboard = ({ onClose }: WhiteboardProps) => {
               )}
             </div>
             {lastSyncedBy && (
-              <p className="text-[11px] text-cyan-300/80 font-mono">
+              <p className="text-[11px] text-[#B9A791] font-mono">
                 Last updated by <span className="text-white font-bold">{lastSyncedBy}</span>
               </p>
             )}
@@ -535,30 +535,30 @@ const Whiteboard = ({ onClose }: WhiteboardProps) => {
                 <span>Export</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48 bg-[#040e1c] border-cyan-500/20 text-white rounded-xl shadow-2xl p-1.5">
-              <DropdownMenuLabel className="text-[10px] font-mono uppercase text-cyan-400 font-bold px-2 py-1">
+            <DropdownMenuContent align="end" className="w-48 bg-[#261C15] border-[#3A2B22] text-white rounded-xl shadow-2xl p-1.5">
+              <DropdownMenuLabel className="text-[10px] font-mono uppercase text-[#E0672B] font-bold px-2 py-1">
                 Save Lecture Notes
               </DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={handleExportPNG}
-                className="text-xs flex items-center gap-2 px-2.5 py-2 rounded-lg cursor-pointer hover:bg-cyan-500/20 hover:text-cyan-300 focus:bg-cyan-500/20 focus:text-cyan-300"
+                className="text-xs flex items-center gap-2 px-2.5 py-2 rounded-lg cursor-pointer hover:bg-[#E0672B]/20 hover:text-[#E0672B] focus:bg-[#E0672B]/20 focus:text-[#E0672B]"
               >
                 <FileImage className="size-4 text-emerald-400" />
                 <span>Download as PNG Image</span>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={handleExportSVG}
-                className="text-xs flex items-center gap-2 px-2.5 py-2 rounded-lg cursor-pointer hover:bg-cyan-500/20 hover:text-cyan-300 focus:bg-cyan-500/20 focus:text-cyan-300"
+                className="text-xs flex items-center gap-2 px-2.5 py-2 rounded-lg cursor-pointer hover:bg-[#E0672B]/20 hover:text-[#E0672B] focus:bg-[#E0672B]/20 focus:text-[#E0672B]"
               >
-                <FileCode className="size-4 text-sky-400" />
+                <FileCode className="size-4 text-[#E0672B]" />
                 <span>Download as SVG Vector</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-white/10 my-1" />
               <DropdownMenuItem
                 onClick={handleExportJSON}
-                className="text-xs flex items-center gap-2 px-2.5 py-2 rounded-lg cursor-pointer hover:bg-cyan-500/20 hover:text-cyan-300 focus:bg-cyan-500/20 focus:text-cyan-300"
+                className="text-xs flex items-center gap-2 px-2.5 py-2 rounded-lg cursor-pointer hover:bg-[#E0672B]/20 hover:text-[#E0672B] focus:bg-[#E0672B]/20 focus:text-[#E0672B]"
               >
-                <Download className="size-4 text-cyan-400" />
+                <Download className="size-4 text-[#E0672B]" />
                 <span>Backup Scene (JSON)</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -600,7 +600,7 @@ const Whiteboard = ({ onClose }: WhiteboardProps) => {
             return {
               ...saved,
               appState: {
-                viewBackgroundColor: "#020813",
+                viewBackgroundColor: "#1F1711",
                 currentItemStrokeColor: "#00e5ff",
                 currentItemBackgroundColor: "transparent",
                 ...saved.appState,
