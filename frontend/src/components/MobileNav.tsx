@@ -8,7 +8,7 @@ const MobileNav = () => {
   const location = useLocation();
 
   return (
-    <section className="w-full max-w-[264px]">
+    <section className="sm:hidden">
       <Sheet>
         <SheetTrigger asChild>
           <button

@@ -31,7 +31,7 @@ const Sidebar = () => {
 
       <section
         className={cn(
-          "sticky left-0 top-0 flex h-screen flex-shrink-0 flex-col justify-between p-5 pt-28 transition-all duration-300 ease-in-out max-sm:hidden lg:flex relative overflow-hidden dark:bg-[#1F1711] bg-[#EFE6D2] border-r dark:border-[#3A2B22] border-[#C8B9A3]",
+          "sticky left-0 top-0 flex h-screen flex-shrink-0 flex-col justify-between p-5 pt-28 transition-all duration-300 ease-in-out max-sm:hidden lg:flex overflow-hidden dark:bg-[#1F1711] bg-[#EFE6D2] border-r dark:border-[#3A2B22] border-[#C8B9A3]",
           isCollapsed ? "w-20" : "w-64",
           isCollapsed && "max-sm:w-20"
         )}
