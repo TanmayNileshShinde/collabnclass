@@ -8,8 +8,15 @@ import { chatbotRoutes } from "./routes/chatbot";
 dotenv.config();
 
 const app = express();
+app.disable("x-powered-by");
 app.set("trust proxy", 1);
 const PORT = process.env.PORT || 4000;
+
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  next();
+});
 
 const vercelTeamSlug = process.env.VERCEL_TEAM_SLUG?.trim();
 
@@ -116,7 +123,10 @@ const server = app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
 
+let isShuttingDown = false;
 const shutdown = (exitCode = 0) => {
+  if (isShuttingDown) return;
+  isShuttingDown = true;
   console.log("Shutting down server gracefully...");
   const forceExitTimer = setTimeout(() => {
     console.error("Forcing server exit after timeout.");
