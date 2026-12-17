@@ -23,6 +23,8 @@ import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import Landing from "./pages/Landing";
 
+import "./styles/beboldr.css";
+
 import { cn } from "@/lib/utils";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -45,7 +47,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
                 "flex flex-1 flex-col transition-colors duration-300",
                 isMeetingPage
                   ? "p-0"
-                  : "px-3 sm:px-6 pb-12 pt-24 sm:pt-28 dark:bg-[#020813] bg-slate-50 dark:text-white text-slate-900 transition-colors duration-300 selection:bg-cyan-500/30 selection:text-cyan-600 dark:selection:text-cyan-200"
+                  : "px-3 sm:px-6 pb-12 pt-24 sm:pt-28 dark:bg-[#1F1711] bg-[#EFE6D2] dark:text-[#EFE6D2] text-[#1F1711] transition-colors duration-300 selection:bg-[#E0672B]/30"
               )}
             >
               {children}
@@ -67,8 +69,8 @@ function RootRedirect() {
   const { isSignedIn, isLoaded } = useAuth();
   if (!isLoaded) {
     return (
-      <div className="flex min-h-screen w-full items-center justify-center dark:bg-[#020813] bg-slate-50">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-cyan-400 border-t-transparent" />
+      <div className="flex min-h-screen w-full items-center justify-center dark:bg-[#1F1711] bg-[#EFE6D2]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E0672B] border-t-transparent" />
       </div>
     );
   }
@@ -77,7 +79,7 @@ function RootRedirect() {
 
 function App() {
   return (
-    <div className="min-h-screen dark:bg-black bg-slate-50 transition-colors duration-300">
+    <div className="min-h-screen dark:bg-[#1F1711] bg-[#EFE6D2] transition-colors duration-300">
 
       <BrowserRouter>
 
