@@ -1,7 +1,7 @@
-import { cn } from '@/lib/utils';
 import { ArrowUpRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-interface HomeCardProps {
+export interface HomeCardProps {
   className?: string;
   img: string;
   title: string;
@@ -13,40 +13,40 @@ interface HomeCardProps {
 
 const accentConfigs = {
   cyan: {
-    border: 'dark:hover:border-cyan-400/50 hover:border-cyan-400',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(0,229,255,0.22)]',
-    tagColor: 'dark:text-cyan-400 text-cyan-600',
-    iconBg: 'dark:bg-cyan-950/70 bg-cyan-100 dark:border-cyan-500/30 border-cyan-200 dark:text-cyan-400 text-cyan-700',
-    orbBg: 'bg-cyan-500/20',
-    topSweep: 'rgba(0,229,255,0.45)',
-    arrowColor: 'dark:text-cyan-400 text-cyan-600 dark:border-white/10 border-slate-200 dark:bg-white/5 bg-slate-100/80 dark:group-hover:bg-cyan-500/10 group-hover:bg-cyan-100 dark:group-hover:border-cyan-500/30 group-hover:border-cyan-300',
+    border: 'dark:border-[#3A2B22] border-[#C8B9A3] hover:border-[#E0672B] dark:hover:border-[#E0672B]',
+    glow: 'hover:shadow-[4px_4px_0px_#E0672B]',
+    iconBg: 'bg-[#E0672B]/15 border-[#E0672B]/40',
+    tagColor: 'text-[#E0672B]',
+    arrowColor: 'border-[#E0672B]/40 text-[#E0672B] group-hover:bg-[#E0672B] group-hover:text-[#EFE6D2]',
+    topSweep: '#E0672B',
+    orbBg: 'bg-[#E0672B]/15',
   },
   blue: {
-    border: 'dark:hover:border-sky-400/50 hover:border-sky-400',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(2,132,199,0.22)]',
-    tagColor: 'dark:text-sky-400 text-sky-600',
-    iconBg: 'dark:bg-sky-950/70 bg-sky-100 dark:border-sky-500/30 border-sky-200 dark:text-sky-400 text-sky-700',
-    orbBg: 'bg-sky-500/20',
-    topSweep: 'rgba(2,132,199,0.45)',
-    arrowColor: 'dark:text-sky-400 text-sky-600 dark:border-white/10 border-slate-200 dark:bg-white/5 bg-slate-100/80 dark:group-hover:bg-sky-500/10 group-hover:bg-sky-100 dark:group-hover:border-sky-500/30 group-hover:border-sky-300',
+    border: 'dark:border-[#3A2B22] border-[#C8B9A3] hover:border-[#245C52] dark:hover:border-[#4EA697]',
+    glow: 'hover:shadow-[4px_4px_0px_#245C52]',
+    iconBg: 'bg-[#245C52]/15 border-[#245C52]/40',
+    tagColor: 'dark:text-[#6EC6B7] text-[#245C52]',
+    arrowColor: 'border-[#245C52]/40 dark:text-[#6EC6B7] text-[#245C52] group-hover:bg-[#245C52] group-hover:text-[#EFE6D2]',
+    topSweep: '#245C52',
+    orbBg: 'bg-[#245C52]/15',
   },
   amber: {
-    border: 'dark:hover:border-amber-400/50 hover:border-amber-400',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(245,158,11,0.22)]',
-    tagColor: 'dark:text-amber-400 text-amber-600',
-    iconBg: 'dark:bg-amber-950/70 bg-amber-100 dark:border-amber-500/30 border-amber-200 dark:text-amber-400 text-amber-700',
-    orbBg: 'bg-amber-500/20',
-    topSweep: 'rgba(245,158,11,0.45)',
-    arrowColor: 'dark:text-amber-400 text-amber-600 dark:border-white/10 border-slate-200 dark:bg-white/5 bg-slate-100/80 dark:group-hover:bg-amber-500/10 group-hover:bg-amber-100 dark:group-hover:border-amber-500/30 group-hover:border-amber-300',
+    border: 'dark:border-[#3A2B22] border-[#C8B9A3] hover:border-[#D99B26] dark:hover:border-[#D99B26]',
+    glow: 'hover:shadow-[4px_4px_0px_#D99B26]',
+    iconBg: 'bg-[#D99B26]/15 border-[#D99B26]/40',
+    tagColor: 'dark:text-[#F1C453] text-[#B2770B]',
+    arrowColor: 'border-[#D99B26]/40 dark:text-[#F1C453] text-[#B2770B] group-hover:bg-[#D99B26] group-hover:text-[#1F1711]',
+    topSweep: '#D99B26',
+    orbBg: 'bg-[#D99B26]/15',
   },
   purple: {
-    border: 'dark:hover:border-purple-400/50 hover:border-purple-400',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(168,85,247,0.22)]',
-    tagColor: 'dark:text-purple-400 text-purple-600',
-    iconBg: 'dark:bg-purple-950/70 bg-purple-100 dark:border-purple-500/30 border-purple-200 dark:text-purple-400 text-purple-700',
-    orbBg: 'bg-purple-500/20',
-    topSweep: 'rgba(168,85,247,0.45)',
-    arrowColor: 'dark:text-purple-400 text-purple-600 dark:border-white/10 border-slate-200 dark:bg-white/5 bg-slate-100/80 dark:group-hover:bg-purple-500/10 group-hover:bg-purple-100 dark:group-hover:border-purple-500/30 group-hover:border-purple-300',
+    border: 'dark:border-[#3A2B22] border-[#C8B9A3] hover:border-[#8B5E3C] dark:hover:border-[#C28D64]',
+    glow: 'hover:shadow-[4px_4px_0px_#8B5E3C]',
+    iconBg: 'bg-[#8B5E3C]/15 border-[#8B5E3C]/40',
+    tagColor: 'dark:text-[#D5A783] text-[#8B5E3C]',
+    arrowColor: 'border-[#8B5E3C]/40 dark:text-[#D5A783] text-[#8B5E3C] group-hover:bg-[#8B5E3C] group-hover:text-[#EFE6D2]',
+    topSweep: '#8B5E3C',
+    orbBg: 'bg-[#8B5E3C]/15',
   },
 };
 
@@ -64,24 +64,22 @@ const HomeCard = ({
   return (
     <section
       className={cn(
-        'p-6 sm:p-7 flex flex-col justify-between w-full min-h-[220px] sm:min-h-[235px] rounded-2xl sm:rounded-[24px] cursor-pointer group relative overflow-hidden transition-all duration-300',
-        'dark:border dark:border-[rgba(0,180,255,0.16)] border border-slate-200/80 backdrop-blur-xl',
-        'hover:-translate-y-1.5 active:scale-[0.99]',
+        'p-6 sm:p-7 flex flex-col justify-between w-full min-h-[220px] sm:min-h-[235px] rounded-xl cursor-pointer group relative overflow-hidden transition-all duration-200',
+        'dark:bg-[#261C15]/95 bg-[#EFE6D2] border-2',
+        'hover:-translate-y-1 active:translate-y-0',
         config.border,
         config.glow,
         className
       )}
       onClick={handleClick}
     >
-      {/* Top edge neon sweep */}
+      {/* Top edge accent bar */}
       <div
-        className="absolute inset-x-0 top-0 h-[2px] pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-60"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${config.topSweep}, transparent)`,
-        }}
+        className="absolute inset-x-0 top-0 h-[3px] pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-75"
+        style={{ background: config.topSweep }}
       />
 
-      {/* Ambient background glow orb */}
+      {/* Ambient corner wash */}
       <div
         className={cn(
           'absolute -top-12 -right-12 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none',
@@ -89,26 +87,26 @@ const HomeCard = ({
         )}
       />
 
-      {/* Top row: Anchor Icon on far left, Action Arrow on far right */}
+      {/* Top row: Icon + Action Arrow */}
       <div className="flex items-center justify-between relative z-10 w-full">
         <div
           className={cn(
-            'w-[52px] h-[52px] rounded-2xl flex items-center justify-center border transition-all duration-300 group-hover:scale-105 shadow-md flex-shrink-0',
+            'w-[50px] h-[50px] rounded-lg flex items-center justify-center border transition-all duration-200 group-hover:scale-105 flex-shrink-0',
             config.iconBg
           )}
         >
           <img
             src={img}
             alt="card-icon"
-            width={24}
-            height={24}
-            className="brightness-0 dark:invert opacity-80 dark:opacity-95"
+            width={22}
+            height={22}
+            className="brightness-0 dark:invert opacity-85 dark:opacity-95"
           />
         </div>
 
         <div
           className={cn(
-            'size-9 rounded-full border flex items-center justify-center opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300',
+            'size-9 rounded-lg border flex items-center justify-center opacity-85 group-hover:opacity-100 transition-all duration-200',
             config.arrowColor
           )}
         >
@@ -116,7 +114,7 @@ const HomeCard = ({
         </div>
       </div>
 
-      {/* Content: Clean visual hierarchy with category tag, title, and description */}
+      {/* Content */}
       <div className="flex flex-col gap-1.5 relative z-10 mt-6">
         {badge && (
           <span
@@ -128,19 +126,13 @@ const HomeCard = ({
             {badge}
           </span>
         )}
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight dark:text-white text-slate-800 dark:group-hover:text-cyan-200 group-hover:text-cyan-600 transition-colors duration-300">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight dark:text-[#EFE6D2] text-[#1F1711] group-hover:text-[#E0672B] dark:group-hover:text-[#E0672B] transition-colors duration-200 font-mono">
           {title}
         </h2>
-        <p className="text-xs sm:text-sm font-medium dark:text-slate-400 text-slate-600 dark:group-hover:text-slate-200 group-hover:text-slate-900 transition-colors duration-300 line-clamp-2 leading-relaxed">
+        <p className="text-xs sm:text-sm font-medium dark:text-[#B9A791] text-[#5C4938] transition-colors duration-200 line-clamp-2 leading-relaxed">
           {description}
         </p>
       </div>
-
-      {/* Bottom edge glow on hover */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{ background: 'linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.4), transparent)' }}
-      />
     </section>
   );
 };
