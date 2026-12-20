@@ -22,6 +22,25 @@ interface RepoImporterProps {
   embedded?: boolean;
 }
 
+const fetchWithTimeout = async (
+  url: string,
+  options: RequestInit = {},
+  timeoutMs = 15000
+): Promise<Response> => {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } catch (error: unknown) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      throw new Error('Request timed out while contacting GitHub');
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+};
+
 // Map file extensions to Shiki language identifiers
 const getLanguageFromPath = (filePath: string): string => {
   const ext = filePath.split('.').pop()?.toLowerCase() ?? '';
@@ -235,7 +254,7 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
         ? '/' + path.split('/').filter(Boolean).map(encodeURIComponent).join('/')
         : '';
       const url = `${beurl}/api/github/repo/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents${encodedPath}`;
-      const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+      const response = await fetchWithTimeout(url, { headers: { Authorization: `Bearer ${token}` } });
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(errorData.error || errorData.details || errorData.message || 'Failed to fetch repository contents');
@@ -261,7 +280,7 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
       if (!token) {
         throw new Error('Authentication token is missing. Please sign in again.');
       }
-      const response = await fetch(
+      const response = await fetchWithTimeout(
         `${beurl}/api/github/repo/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -434,14 +453,7 @@ const GithubRepoImporter = ({ onClose, embedded = false }: RepoImporterProps) =>
 
       setFileViewMode('code');
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
-      let response: Response;
-      try {
-        response = await fetch(item.download_url, { signal: controller.signal });
-      } finally {
-        clearTimeout(timeoutId);
-      }
+      const response = await fetchWithTimeout(item.download_url, {}, 10000);
       if (!response.ok) throw new Error('Failed to fetch file content');
       const text = await response.text();
       if (fileRequestIdRef.current !== reqId) return;
