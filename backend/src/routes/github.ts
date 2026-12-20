@@ -121,7 +121,55 @@ const handleGitHubError = (res: Response, error: unknown, defaultMsg: string) =>
 };
 
 const isValidRepoIdentifier = (str: string): boolean => {
-  return typeof str === "string" && /^[a-zA-Z0-9_.-]+$/.test(str);
+  return (
+    typeof str === "string" &&
+    str !== "." &&
+    str !== ".." &&
+    !str.includes("..") &&
+    /^[a-zA-Z0-9_.-]+$/.test(str)
+  );
+};
+
+const fetchGitHubWithCache = async (
+  res: Response,
+  cacheKey: string,
+  githubApiUrl: string,
+  params?: Record<string, string>
+): Promise<unknown | null> => {
+  const cached = getCached(cacheKey);
+  if (cached) {
+    res.setHeader("X-Cache", "HIT");
+    return cached;
+  }
+
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github.v3+json",
+    "User-Agent": "CollabClass-App",
+  };
+
+  const githubToken = getGitHubToken();
+  if (githubToken) {
+    headers["Authorization"] = `Bearer ${githubToken}`;
+  }
+
+  try {
+    const response = await axios.get(githubApiUrl, {
+      headers,
+      params,
+      timeout: 10000,
+    });
+    setCache(cacheKey, response.data);
+    res.setHeader("X-Cache", "MISS");
+    return response.data;
+  } catch (fetchErr) {
+    const stale = getStaleCached(cacheKey);
+    const status = (fetchErr as AxiosError)?.response?.status;
+    if (stale && (status === 403 || status === 429 || (status && status >= 500))) {
+      res.setHeader("X-Cache", "STALE");
+      return stale;
+    }
+    throw fetchErr;
+  }
 };
 
 // repo contents
@@ -158,43 +206,17 @@ router.get(
       const scope = req.userId || "anon";
       const cacheKey = `${scope}:contents:${owner.toLowerCase()}:${cleanRepo.toLowerCase()}:${refParam || "default"}:${normalizedPath}`;
 
-      const cached = getCached(cacheKey);
-      if (cached) {
-        res.setHeader("X-Cache", "HIT");
-        return res.json(cached);
-      }
-
       const githubApiUrl = encodedPath
         ? `https://api.github.com/repos/${owner}/${cleanRepo}/contents/${encodedPath}`
         : `https://api.github.com/repos/${owner}/${cleanRepo}/contents`;
-      const headers: Record<string, string> = {
-        Accept: "application/vnd.github.v3+json",
-        "User-Agent": "CollabClass-App",
-      };
 
-      const githubToken = getGitHubToken();
-      if (githubToken) {
-        headers["Authorization"] = `Bearer ${githubToken}`;
-      }
-
-      try {
-        const response = await axios.get(githubApiUrl, {
-          headers,
-          params: refParam ? { ref: refParam } : undefined,
-          timeout: 10000,
-        });
-        setCache(cacheKey, response.data);
-        res.setHeader("X-Cache", "MISS");
-        res.json(response.data);
-      } catch (fetchErr) {
-        const stale = getStaleCached(cacheKey);
-        const status = (fetchErr as AxiosError)?.response?.status;
-        if (stale && (status === 403 || status === 429 || (status && status >= 500))) {
-          res.setHeader("X-Cache", "STALE");
-          return res.json(stale);
-        }
-        throw fetchErr;
-      }
+      const data = await fetchGitHubWithCache(
+        res,
+        cacheKey,
+        githubApiUrl,
+        refParam ? { ref: refParam } : undefined
+      );
+      res.json(data);
     } catch (error: unknown) {
       handleGitHubError(res, error, "Failed to fetch repository contents");
     }
@@ -219,29 +241,14 @@ router.get("/repo/:owner/:repo/contents", verifyAuth, async (req: Request, res: 
     const scope = req.userId || "anon";
     const cacheKey = `${scope}:contents:${owner.toLowerCase()}:${cleanRepo.toLowerCase()}:${refParam || "default"}:root`;
 
-    const cached = getCached(cacheKey);
-    if (cached) {
-      return res.json(cached);
-    }
-
     const githubApiUrl = `https://api.github.com/repos/${owner}/${cleanRepo}/contents`;
-    const headers: Record<string, string> = {
-      Accept: "application/vnd.github.v3+json",
-      "User-Agent": "CollabClass-App",
-    };
-
-    const githubToken = getGitHubToken();
-    if (githubToken) {
-      headers["Authorization"] = `Bearer ${githubToken}`;
-    }
-
-    const response = await axios.get(githubApiUrl, {
-      headers,
-      params: refParam ? { ref: refParam } : undefined,
-      timeout: 10000,
-    });
-    setCache(cacheKey, response.data);
-    res.json(response.data);
+    const data = await fetchGitHubWithCache(
+      res,
+      cacheKey,
+      githubApiUrl,
+      refParam ? { ref: refParam } : undefined
+    );
+    res.json(data);
   } catch (error: unknown) {
     handleGitHubError(res, error, "Failed to fetch repository root contents");
   }
@@ -261,25 +268,9 @@ router.get("/repo/:owner/:repo", verifyAuth, async (req: Request, res: Response)
     const scope = req.userId || "anon";
     const cacheKey = `${scope}:info:${owner.toLowerCase()}:${cleanRepo.toLowerCase()}`;
 
-    const cached = getCached(cacheKey);
-    if (cached) {
-      return res.json(cached);
-    }
-
     const githubApiUrl = `https://api.github.com/repos/${owner}/${cleanRepo}`;
-    const headers: Record<string, string> = {
-      Accept: "application/vnd.github.v3+json",
-      "User-Agent": "CollabClass-App",
-    };
-
-    const githubToken = getGitHubToken();
-    if (githubToken) {
-      headers["Authorization"] = `Bearer ${githubToken}`;
-    }
-
-    const response = await axios.get(githubApiUrl, { headers, timeout: 10000 });
-    setCache(cacheKey, response.data);
-    res.json(response.data);
+    const data = await fetchGitHubWithCache(res, cacheKey, githubApiUrl);
+    res.json(data);
   } catch (error: unknown) {
     handleGitHubError(res, error, "Failed to fetch repository information");
   }
