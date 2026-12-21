@@ -120,10 +120,13 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
-    const historySnapshot = messages.slice(-6).map((msg) => ({
-      role: msg.isUser ? "user" : "assistant",
-      content: msg.text,
-    }));
+    const historySnapshot = messages
+      .filter((msg) => !msg.isError)
+      .slice(-6)
+      .map((msg) => ({
+        role: msg.isUser ? "user" : "assistant",
+        content: msg.text,
+      }));
 
     const userMessage: ChatbotMessage = {
       id: Date.now().toString(),
@@ -137,6 +140,12 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
       setInput("");
     }
     setIsLoading(true);
+
+    let timedOut = false;
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 25000);
 
     try {
       const token = await getToken();
@@ -187,15 +196,19 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
 
       setMessages((prev) => [...prev, botMessage]);
     } catch (error: unknown) {
-      if (
-        (error instanceof DOMException && error.name === "AbortError") ||
-        requestIdRef.current !== currentRequestId
-      ) {
+      if (requestIdRef.current !== currentRequestId) {
+        return;
+      }
+      if (error instanceof DOMException && error.name === "AbortError" && !timedOut) {
         return;
       }
       console.error("Chatbot error:", error);
 
-      const rawMsg = error instanceof Error ? error.message : "";
+      const rawMsg = timedOut
+        ? "AI request timed out. Please try again."
+        : error instanceof Error
+        ? error.message
+        : "";
       let displayText = "I'm having trouble connecting right now. Please verify your connection or try again in a moment.";
 
       if (rawMsg.includes("GROQ_API_KEY")) {
@@ -215,6 +228,7 @@ const Chatbot = ({ embedded = false }: ChatbotProps) => {
 
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
+      clearTimeout(timeoutId);
       if (abortControllerRef.current === controller) {
         abortControllerRef.current = null;
       }
