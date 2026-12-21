@@ -72,9 +72,9 @@ router.get("/ice-servers", verifyAuth, async (req: Request, res: Response) => {
       { urls: "stun:global.stun.twilio.com:3478" },
     ];
 
-    const customTurnUrl = process.env.CUSTOM_TURN_URL;
-    const customTurnUsername = process.env.CUSTOM_TURN_USERNAME;
-    const customTurnCredential = process.env.CUSTOM_TURN_CREDENTIAL;
+    const customTurnUrl = process.env.CUSTOM_TURN_URL?.trim();
+    const customTurnUsername = process.env.CUSTOM_TURN_USERNAME?.trim();
+    const customTurnCredential = process.env.CUSTOM_TURN_CREDENTIAL?.trim();
 
     const iceServers: Array<{ urls: string; username?: string; credential?: string }> = [
       ...defaultStunServers,
@@ -192,12 +192,15 @@ router.delete("/recordings/:recordingId", verifyAuth, async (req: Request, res: 
     if (
       !/^[a-zA-Z0-9_-]{1,64}$/.test(callType) ||
       !/^[a-zA-Z0-9_-]{1,128}$/.test(callId) ||
+      (sessionId && !/^[a-zA-Z0-9_-]{1,128}$/.test(sessionId)) ||
+      filename === "." ||
+      filename.length > 256 ||
       filename.includes("..") ||
       filename.includes("/") ||
       filename.includes("\\")
     ) {
       return res.status(400).json({
-        error: "Invalid callType, callId, or recording filename.",
+        error: "Invalid callType, callId, sessionId, or recording filename.",
       });
     }
 
